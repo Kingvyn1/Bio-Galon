@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIO-GALON Modular</title>
+<meta name="claude:search" content="Aplikasi web mobile BIO-GALON Modular untuk menghitung ukuran biodigester dari sisa makanan kantin, memperkirakan biogas dan setara LPG, mencatat pH harian, dan melihat dampak. Tampilan aplikasi ponsel hijau dengan bukit dan pohon, kartu statistik, grid menu ikon, dan navigasi bawah. Mirip aplikasi kalkulator energi terbarukan atau aplikasi daur ulang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#e9efe9,#0d1510);--card:light-dark(#fff,#16221a);--ink:light-dark(#1d2a22,#e6f0e8);--mut:light-dark(#66756b,#9fb3a5);
+ --line:light-dark(#e3ebe4,#26352b);--soft:light-dark(#eef8ee,#1b2b20);--g:#39b54a;--g2:#8dc63f;--gd:light-dark(#1f8a35,#5fd46f);
+ --warn:light-dark(#c26a12,#f0a24a);--warnbg:light-dark(#fff2e2,#3a2a14);--bad:light-dark(#c0362c,#ff7b70);--badbg:light-dark(#fde6e4,#3d1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--card);position:relative;padding-bottom:84px;box-shadow:0 0 40px #0002}
+section{display:none}section.on{display:block}
+.hero{position:relative;background:linear-gradient(180deg,var(--g2),var(--g));color:#fff;padding:22px 20px 0;overflow:hidden}
+.hero h1{margin:0;font-size:22px;line-height:1.15;font-weight:600}
+.hero p{margin:4px 0 0;font-size:13px;opacity:.92}
+.hero svg.hills{display:block;width:calc(100% + 40px);margin:6px -20px 0;height:auto}
+.top{display:flex;align-items:center;gap:10px}
+.back{width:40px;height:40px;border-radius:50%;border:0;background:#ffffff33;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.back svg{width:22px;height:22px}
+.wrap{padding:0 16px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 4px 18px #1f5f2a1f;padding:16px;margin:14px 0;border:1px solid var(--line)}
+.lift{margin-top:-46px;position:relative}
+.card h2{font-size:15px;margin:0 0 8px;font-weight:600}
+.big{font-size:32px;font-weight:700;color:var(--gd);line-height:1.1;margin:4px 0}
+.big .mut{font-size:14px;font-weight:500}
+.mut{color:var(--mut);font-size:13px}
+.small{font-size:12px;color:var(--mut);margin:8px 0 0}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:12px;padding:10px 18px;background:linear-gradient(90deg,var(--g),var(--g2));color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--gd)}
+.btn:focus-visible,.tile:focus-visible,.bn button:focus-visible,.row:focus-visible,input:focus-visible,select:focus-visible,.back:focus-visible{outline:3px solid #2e7dd7;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 6px 10px;text-align:center;cursor:pointer;box-shadow:0 2px 10px #1f5f2a14;min-height:96px}
+.tile svg{width:34px;height:34px;color:var(--g)}
+.tile b{display:block;font-size:12.5px;font-weight:500;margin-top:6px}
+.tile.on{background:linear-gradient(160deg,var(--g2),var(--g));color:#fff;border-color:transparent}.tile.on svg{color:#fff}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.chips .tile{min-height:0;padding:10px;display:flex;align-items:center;gap:8px;text-align:left}
+.chips .tile svg{width:24px;height:24px;flex:none}
+.chips .tile b{margin:0;font-size:12.5px}
+.chips .tile small{display:block;font-size:11px;opacity:.8;font-weight:400}
+.steps{display:flex;gap:4px;align-items:center;justify-content:space-between;font-size:11px;font-weight:600;color:var(--gd);margin-top:4px}
+.steps span{background:var(--soft);border-radius:999px;padding:6px 9px}
+.list{margin:0;padding:0;list-style:none}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+li[data-go]{cursor:pointer}
+.ic{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--g)}
+.ic svg{width:22px;height:22px}
+.row .t{flex:1}.row .t b{display:block;font-weight:600;font-size:14px}.row .t span{font-size:12px;color:var(--mut)}
+.row .v{font-weight:700;color:var(--gd);text-align:right;font-size:14px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:600;font-size:12px;white-space:nowrap}
+.ok{background:var(--soft);color:var(--gd)}.mid{background:var(--warnbg);color:var(--warn)}.no{background:var(--badbg);color:var(--bad)}
+label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px}
+input[type=number],input[type=date],select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+input[type=range]{width:100%;accent-color:var(--g);height:30px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.split{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.trash{border:0;background:none;color:var(--mut);cursor:pointer;width:40px;height:40px;display:grid;place-items:center;flex:none}
+.trash svg{width:20px;height:20px}
+.bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--g2));border-radius:9px}
+details summary{cursor:pointer;font-weight:600;color:var(--gd);min-height:32px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:var(--soft);color:var(--gd);text-align:left;padding:8px 6px;font-weight:600}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td:nth-child(2){font-weight:600;color:var(--gd)}
+ol.sop{padding:0;margin:0;list-style:none;counter-reset:s}
+ol.sop li{counter-increment:s;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+ol.sop li:last-child{border:0}
+ol.sop li:before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#welcome{position:fixed;inset:0;z-index:20;display:none;justify-content:center;background:var(--bg)}
+#welcome.on{display:flex}
+#welcome .in{width:100%;max-width:430px;background:linear-gradient(180deg,var(--g2),var(--g) 70%);color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 24px 0;overflow:hidden}
+#welcome h1{font-size:30px;margin:0;line-height:1.1;font-weight:700}
+.logo{width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:28px 0 12px;box-shadow:0 8px 24px #0002;color:var(--g)}
+.logo svg{width:64px;height:64px}
+#welcome .name{font-weight:700;letter-spacing:.5px;font-size:20px}
+#welcome p{font-size:14px;max-width:290px;opacity:.95}
+#welcome .btn{background:#fff;color:#1f8a35;margin-top:10px;min-width:190px}
+#welcome svg.hills{margin:auto -24px 0;width:calc(100% + 48px);height:auto}
+.bn{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:10}
+.bn button{border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;min-height:52px;cursor:pointer;justify-content:center}
+.bn button svg{width:24px;height:24px}
+.bn button.on{color:var(--g)}
+.bn .mid-btn>span{width:56px;height:56px;margin-top:-28px;border-radius:50%;background:linear-gradient(160deg,var(--g2),var(--g));color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px #39b54a66;border:4px solid var(--card)}
+.bn .mid-btn>span svg{width:28px;height:28px}
+@media (prefers-reduced-motion:no-preference){section.on{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div id="welcome" role="dialog" aria-label="Selamat datang">
+ <div class="in">
+  <h1>SELAMAT DATANG!</h1>
+  <div class="logo" data-i="leaf"></div>
+  <div class="name">BIO-GALON</div>
+  <p>Ubah sisa makanan kantin menjadi biogas untuk memasak. Hitung, rawat, dan pantau dampaknya dari ponsel.</p>
+  <button class="btn" id="mulai">Mulai</button>
+  <p style="font-size:11.5px;margin-top:14px;opacity:.85">Purwarupa esai KNEC 2026 · Subtema 02 Energi Terbarukan Berbasis Komunitas</p>
+  <div class="hillbox"></div>
+ </div>
+</div>
+
+<div class="app">
+<section id="beranda">
+ <div class="hero"><h1>BIO-GALON Modular</h1><p>Kantin kampus · contoh data</p><div class="hillbox"></div></div>
+ <div class="wrap">
+  <div class="card lift center">
+   <div class="mut">Energi memasak per hari (estimasi)</div>
+   <div class="big" id="hLpg">–</div>
+   <div class="mut" id="hSub">–</div>
+   <button class="btn" style="margin-top:12px" data-go="log">Catat log hari ini →</button>
+  </div>
+  <div class="steps" aria-label="Protokol"><span>UKUR</span>→<span>HITUNG</span>→<span>BANGUN</span>→<span>RAWAT</span></div>
+  <div class="grid">
+   <button class="tile" data-go="hitung"><span data-i="calc"></span><b>Hitung sizing</b></button>
+   <button class="tile" data-go="tekanan"><span data-i="gauge"></span><b>Tekanan gas</b></button>
+   <button class="tile" data-go="sop"><span data-i="clip"></span><b>SOP harian</b></button>
+   <button class="tile" data-go="log"><span data-i="drop"></span><b>Log pH</b></button>
+   <button class="tile" data-go="dampak"><span data-i="chart"></span><b>Dampak</b></button>
+   <button class="tile" data-go="sumber"><span data-i="book"></span><b>Sumber</b></button>
+  </div>
+  <p class="small center">Semua angka adalah estimasi berbasis literatur, bukan hasil uji lapangan.</p>
+ </div>
+</section>
+
+<section id="hitung">
+ <div class="hero"><div class="top"><button class="back" data-go="beranda" aria-label="Kembali"><span data-i="back"></span></button><div><h1>Hitung sizing</h1><p>UKUR → HITUNG → BANGUN</p></div></div><div class="hillbox"></div></div>
+ <div class="wrap">
+  <div class="card lift">
+   <div class="split"><div><div class="mut">Sisa makanan terpilah</div><div class="big"><span id="kgv">9</span> kg<span class="mut">/hari</span></div></div><div style="text-align:right"><div class="mut">Setara LPG/hari</div><b style="color:var(--gd)" id="lpgTop">–</b></div></div>
+   <input type="range" id="kg" min="0.05" max="30" step="0.05" value="9" aria-label="Sisa makanan per hari (kg)">
+   <div class="chips" id="presets"></div>
+  </div>
+  <div class="card">
+   <div class="split" style="align-items:center"><h2 style="margin:0">Hasil sizing</h2><span id="tier"></span></div>
+   <ul class="list" id="hasil"></ul>
+   <p class="small">Rentang = konservatif–optimistis. Mengasumsikan efisiensi kompor biogas setara kompor LPG.</p>
+  </div>
+  <div class="card"><h2>Spesifikasi yang disarankan</h2><div id="spec" class="mut" style="font-size:14px"></div></div>
+  <div class="card">
+   <details><summary>Parameter lanjutan</summary>
+    <div class="two">
+     <div><label for="hari">Hari operasional/bulan</label><input type="number" id="hari" value="22" min="1" max="31"></div>
+     <div><label for="hrt">HRT (hari)</label><input type="number" id="hrt" value="30" step="1"></div>
+     <div><label for="ts">TS (%)</label><input type="number" id="ts" value="26" step="1"></div>
+     <div><label for="vs">VS/TS (%)</label><input type="number" id="vs" value="87" step="1"></div>
+     <div><label for="y1">Yield CH₄ rendah</label><input type="number" id="y1" value="0.30" step="0.01"></div>
+     <div><label for="y2">Yield CH₄ tinggi</label><input type="number" id="y2" value="0.435" step="0.005"></div>
+     <div><label for="air">Air (L per kg)</label><input type="number" id="air" value="1" step="0.1"></div>
+     <div><label for="ch4">Kadar CH₄ (%)</label><input type="number" id="ch4" value="60" step="1"></div>
+     <div><label for="kompor">Kompor (m³/jam)</label><input type="number" id="kompor" value="0.47" step="0.01"></div>
+    </div>
+    <p class="small">Yield dalam m³ CH₄/kg VS. Nilai kalor metana 35,2 MJ/m³ dan LPG 46,3 MJ/kg.</p>
+   </details>
+  </div>
+ </div>
+</section>
+
+<section id="log">
+ <div class="hero"><h1>Log harian operator</h1><p>Langkah RAWAT: umpan, pH, suhu, tinggi drum gas</p><div class="hillbox"></div></div>
+ <div class="wrap">
+  <div class="card lift">
+   <div class="split" style="align-items:center"><h2 style="margin:0">Status terakhir</h2><span id="lstatus"></span></div>
+   <div class="two">
+    <div><label for="ltgl">Tanggal</label><input type="date" id="ltgl"></div>
+    <div><label for="lkg">Umpan (kg)</label><input type="number" id="lkg" step="0.1" placeholder="5"></div>
+    <div><label for="lph">pH</label><input type="number" id="lph" step="0.1" placeholder="7,0"></div>
+    <div><label for="lsuhu">Suhu (°C)</label><input type="number" id="lsuhu" step="0.5" placeholder="30"></div>
+    <div><label for="ltinggi">Tinggi drum (cm)</label><input type="number" id="ltinggi" step="0.5" placeholder="8"></div>
+    <div style="display:flex;align-items:flex-end"><button class="btn" id="lsave" style="width:100%">Simpan</button></div>
+   </div>
+  </div>
+  <div class="card">
+   <div class="split" style="align-items:center"><h2 style="margin:0">Riwayat</h2><button class="btn ghost" id="ldemo" style="min-height:36px;padding:6px 12px;font-size:12.5px">Isi data simulasi</button></div>
+   <ul class="list" id="ltable"></ul>
+   <p class="small">Ambang awal: pH ≥ 6,8 aman; 6,5–6,8 waspada (kurangi umpan); &lt; 6,5 hentikan pengisian sementara. Data simulasi bukan hasil uji, dan tersimpan di perangkat ini saja.</p>
+  </div>
+ </div>
+</section>
+
+<section id="dampak">
+ <div class="hero"><h1>Dampak per bulan</h1><p>Mengikuti angka di menu Hitung</p><div class="hillbox"></div></div>
+ <div class="wrap">
+  <div class="card lift">
+   <div class="split"><div><div class="mut">Sisa makanan dialihkan dari TPA</div><div class="big" id="dsampah">–</div></div><div style="text-align:right"><div class="mut">Tabung 3 kg</div><b style="color:var(--gd)" id="dtabung">–</b></div></div>
+   <label for="nk">Jumlah kantin yang menerapkan: <b id="nkv">1</b></label>
+   <input type="range" id="nk" min="1" max="50" value="1">
+  </div>
+  <div class="card"><ul class="list" id="dlist"></ul></div>
+  <div class="card">
+   <h2>Proyeksi uji coba 6 bulan (per kantin)</h2>
+   <p class="mut" style="margin:0 0 6px">Beban dinaikkan bertahap sesuai SOP: 25%, 50%, 75%, lalu penuh.</p>
+   <ul class="list" id="bulan"></ul>
+   <p class="small">Faktor emisi LPG 63,1 t CO₂/TJ (IPCC, 2006). Belum termasuk metana TPA yang tercegah. Proyeksi adalah simulasi.</p>
+  </div>
+ </div>
+</section>
+
+<section id="lainnya">
+ <div class="hero"><h1>Menu lainnya</h1><p>Alat bantu dan rujukan</p><div class="hillbox"></div></div>
+ <div class="wrap"><div class="card lift"><ul class="list">
+  <li class="row" tabindex="0" data-go="tekanan"><span class="ic" data-i="gauge"></span><span class="t"><b>Tekanan penampung gas</b><span>P = W ÷ A untuk galon dan drum</span></span>›</li>
+  <li class="row" tabindex="0" data-go="sop"><span class="ic" data-i="clip"></span><span class="t"><b>SOP harian 5 menit</b><span>Pilah, isi bertahap, catat, aman, digestat</span></span>›</li>
+  <li class="row" tabindex="0" data-go="sumber"><span class="ic" data-i="book"></span><span class="t"><b>Parameter dan sumber</b><span>Rumus dan sitasi tiap angka</span></span>›</li>
+  <li class="row" tabindex="0" data-go="welcome"><span class="ic" data-i="leaf"></span><span class="t"><b>Tentang BIO-GALON</b><span>Layar sambutan</span></span>›</li>
+ </ul></div></div>
+</section>
+
+<section id="tekanan">
+ <div class="hero"><div class="top"><button class="back" data-go="lainnya" aria-label="Kembali"><span data-i="back"></span></button><div><h1>Tekanan gas</h1><p>Dihitung, bukan ditebak</p></div></div><div class="hillbox"></div></div>
+ <div class="wrap">
+  <div class="card lift">
+   <div class="chips" id="holders" style="margin-top:0"></div>
+   <div class="two">
+    <div><label for="berat">Berat penampung (kg)</label><input type="number" id="berat" value="0.75" step="0.05"></div>
+    <div><label for="diam">Diameter (cm)</label><input type="number" id="diam" value="27" step="0.5"></div>
+    <div><label for="ptarget">Tekanan target (Pa)</label><input type="number" id="ptarget" value="1000" step="50"></div>
+   </div>
+  </div>
+  <div class="card"><ul class="list" id="tlist"></ul>
+   <p class="small">Target 1.000 Pa (10 mbar) mengikuti rancangan kompor biogas klasik (Fulford, 1996). Galon: berat ±0,75 kg (estimasi) dan diameter ±27 cm (spesifikasi pabrikan galon 5 gallon). Letakkan beban merata di atas penampung.</p></div>
+ </div>
+</section>
+
+<section id="sop">
+ <div class="hero"><div class="top"><button class="back" data-go="lainnya" aria-label="Kembali"><span data-i="back"></span></button><div><h1>SOP harian</h1><p>±5 menit untuk petugas kantin</p></div></div><div class="hillbox"></div></div>
+ <div class="wrap"><div class="card lift"><ol class="sop" id="soplist"></ol></div>
+  <div class="card"><h2>Boleh masuk</h2><div class="pills"><span class="badge ok">Nasi</span><span class="badge ok">Lauk</span><span class="badge ok">Sayur</span><span class="badge ok">Buah</span></div>
+   <h2 style="margin-top:12px">Dilarang</h2><div class="pills"><span class="badge no">Minyak jelantah</span><span class="badge no">Tulang besar</span><span class="badge no">Plastik</span><span class="badge no">Air sabun</span></div></div>
+ </div>
+</section>
+
+<section id="sumber">
+ <div class="hero"><div class="top"><button class="back" data-go="lainnya" aria-label="Kembali"><span data-i="back"></span></button><div><h1>Parameter dan sumber</h1><p>Supaya setiap angka bisa diperiksa</p></div></div><div class="hillbox"></div></div>
+ <div class="wrap">
+  <div class="card lift"><table><thead><tr><th>Parameter</th><th>Nilai</th><th>Sumber</th></tr></thead><tbody id="ptable"></tbody></table></div>
+  <div class="card"><h2>Rumus</h2><ul class="list" style="font-size:13px">
+   <li class="row">V = Q × HRT (Q = sisa makanan + air)</li>
+   <li class="row">CH₄ = kg × TS × VS/TS × yield</li>
+   <li class="row">Setara LPG = CH₄ × 35,2 MJ/m³ ÷ 46,3 MJ/kg</li>
+   <li class="row">P = W ÷ A (berat ÷ luas penampung)</li></ul>
+   <p class="small">Purwarupa esai KNEC 2026, Subtema 02 Energi Terbarukan Berbasis Komunitas. Angka adalah estimasi berbasis literatur, bukan hasil uji lapangan.</p>
+   <div class="center" style="margin-top:10px"><button class="btn" data-go="beranda" style="min-width:120px">OK</button></div></div>
+ </div>
+</section>
+
+<nav class="bn" aria-label="Navigasi">
+ <button data-go="beranda"><span data-i="home"></span>Beranda</button>
+ <button data-go="log"><span data-i="drop"></span>Log</button>
+ <button data-go="hitung" class="mid-btn" aria-label="Hitung"><span data-i="recycle"></span></button>
+ <button data-go="dampak"><span data-i="chart"></span>Dampak</button>
+ <button data-go="lainnya"><span data-i="menu"></span>Lainnya</button>
+</nav>
+</div>
+
+<script>
+{
+const I={
+ leaf:'<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19c3-4 6-7 10-9"/>',
+ calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+ gauge:'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.5"/>',
+ clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12l2 2 4-4M8.5 17h7"/>',
+ drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',
+ chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>',
+ home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',
+ trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
+ flame:'<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-5 1-8z"/>',
+ box:'<path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
+ bucket:'<path d="M5 7h14l-2 13H7z"/><path d="M5 7a7 3 0 0 0 14 0"/>',
+ tank:'<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M4 10h16M4 15h16M9 5v14M15 5v14"/>',
+ sprout:'<path d="M12 21v-8M12 13c-4 0-7-3-7-8 5 0 7 3 7 8zM12 13c4 0 7-3 7-7-5 0-7 2-7 7z"/>',
+ cloud:'<path d="M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 0 1-1 6z"/>',
+ coin:'<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/>',
+ recycle:'<path d="M7 19H4.5a1.5 1.5 0 0 1-1.3-2.2L5 13.5M10 19h7.5a1.5 1.5 0 0 0 1.3-2.2l-1.6-2.8M8 4.8 9.7 2a1.5 1.5 0 0 1 2.6 0l3.7 6.4M5 13.5 3 12.5l3.6-1.2L8 15M17.2 14l.2-2.3-3 2.2M16 8.4l1.9-.9-.7 3.7L13.6 9"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const tree=(x,y,s)=>`<rect x="${x-1.5*s}" y="${y}" width="${3*s}" height="${14*s}" fill="#2b7a2f"/><ellipse cx="${x}" cy="${y-2*s}" rx="${9*s}" ry="${12*s}" fill="#1f8a35"/>`;
+const HILLS=`<svg class="hills" viewBox="0 0 400 96" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 Q70 20 150 52 T300 40 T400 46 V96 H0z" fill="#a9d86e"/>${tree(70,34,1)}${tree(96,42,.7)}${tree(318,30,1.1)}${tree(346,40,.75)}<path d="M0 76 Q90 46 200 70 T400 62 V96 H0z" fill="#6cc04a"/>${tree(205,54,.8)}<path d="M0 88 Q120 74 230 86 T400 82 V96 H0z" fill="var(--card)"/></svg>`;
+document.querySelectorAll('.hillbox').forEach(h=>{h.outerHTML=HILLS});
+document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=svg(e.dataset.i)});
+
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>x.toLocaleString('id-ID',{maximumFractionDigits:d,minimumFractionDigits:0});
+const rng=(a,b,d,u)=>`${fmt(a,d)}–${fmt(b,d)}${u?' '+u:''}`;
+const IBC_WORK=750,KAL_CH4=35.2,KAL_LPG=46.3,EF_LPG=0.0631;
+const rowsHTML=rows=>rows.map(r=>`<li class="row"><span class="ic">${svg(r[0])}</span><span class="t"><b>${r[1]}</b><span>${r[2]}</span></span><span class="v">${r[3]}</span></li>`).join('');
+let R={};
+
+const VIEWS=['beranda','hitung','log','dampak','lainnya','tekanan','sop','sumber'];
+function show(v){
+ if(v==='welcome'){$('welcome').classList.add('on');return}
+ $('welcome').classList.remove('on');
+ if(!VIEWS.includes(v))v='beranda';
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===v));
+ const nav={tekanan:'lainnya',sop:'lainnya',sumber:'lainnya'}[v]||v;
+ document.querySelectorAll('.bn button').forEach(b=>b.classList.toggle('on',b.dataset.go===nav));
+ window.scrollTo(0,0);
+}
+const go=v=>{if(location.hash==='#'+v)show(v);else location.hash=v};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go)}});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('li[data-go]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(t.dataset.go)}});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('mulai').onclick=()=>{try{sessionStorage.setItem('bg_seen','1')}catch(_){} go('beranda')};
+
+const P=[['bucket','Ember edukasi','0,15 kg',0.15],['box','Kantin kecil','6,3 kg',6.3],['tank','Kantin sedang','9 kg',9],['flame','Batas 1 IBC','12,5 kg',12.5]];
+$('presets').innerHTML=P.map(p=>`<button class="tile" data-kg="${p[3]}">${svg(p[0])}<b>${p[1]}<small>${p[2]}/hari</small></b></button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('[data-kg]');if(b){$('kg').value=b.dataset.kg;hitung()}});
+
+function hitung(){
+ const kg=+$('kg').value;$('kgv').textContent=fmt(kg,2);
+ document.querySelectorAll('#presets .tile').forEach(b=>b.classList.toggle('on',+b.dataset.kg===kg));
+ const ts=$('ts').value/100,vs=$('vs').value/100,y1=+$('y1').value,y2=+$('y2').value;
+ const air=+$('air').value,hrt=+$('hrt').value,ch4p=$('ch4').value/100,komp=+$('kompor').value,hari=+$('hari').value;
+ const Q=kg*(1+air),V=Q*hrt,VS=kg*ts*vs;
+ const m1=VS*y1,m2=VS*y2,g1=m1/ch4p,g2=m2/ch4p,l1=m1*KAL_CH4/KAL_LPG,l2=m2*KAL_CH4/KAL_LPG,j1=g1/komp,j2=g2/komp;
+ R={kg,hari,l1,l2};
+ const gas=g2<0.1?rng(g1*1000,g2*1000,0,'L'):rng(g1,g2,2,'m³');
+ const jam=j2<1?rng(j1*60,j2*60,0,'menit'):rng(j1,j2,1,'jam');
+ const lpg=l2<0.05?rng(l1*1000,l2*1000,0,'g'):rng(l1,l2,2,'kg');
+ $('hasil').innerHTML=rowsHTML([['drop','Umpan harian','sisa makanan + air',fmt(Q,1)+' L'],['tank','Volume kerja digester','V = Q × HRT',fmt(V,0)+' L'],['sprout','Metana per hari','CH₄',m2<0.1?rng(m1*1000,m2*1000,0,'L'):rng(m1,m2,2,'m³')],['cloud','Biogas per hari',$('ch4').value+'% CH₄',gas],['flame','Nyala kompor','per hari',jam],['coin','Setara LPG','per hari',lpg],['box','Tabung LPG 3 kg','per bulan',rng(l1*hari/3,l2*hari/3,1,'')]]);
+ $('lpgTop').textContent='+'+lpg;
+ $('hLpg').textContent='+'+lpg+' LPG';
+ $('hSub').textContent=`dari ${fmt(kg,2)} kg sisa makanan · biogas ${gas} · kompor ${jam}`;
+ let t,c,s;
+ if(V<=15){t='Tingkat 1 · BIO-GALON';c='mid';s='Ember 25 L (volume kerja 10–15 L) + galon 19 L terbalik sebagai drum apung mini. Cocok untuk belajar dan uji parameter, <b>bukan pengganti LPG</b>.'}
+ else if(V<100){t='Antara tingkat 1 dan 2';c='mid';s='Terlalu sedikit untuk IBC dan terlalu banyak untuk ember. Pertimbangkan drum 120–200 L, atau gabungkan sisa makanan beberapa kantin.'}
+ else if(V<=IBC_WORK){t='Tingkat 2 · 1 IBC';c='ok';s=`IBC 1.000 L (volume kerja ±750 L, terisi ${fmt(V/IBC_WORK*100,0)}%) + drum 200 L terbalik di bak air atau kantong gas + kolom steel wool + perangkap air + kompor biogas.`}
+ else{const n=Math.ceil(V/IBC_WORK);t=`Tingkat 2 · ${n} IBC`;c='no';s=`Volume ${fmt(V,0)} L melebihi satu IBC. Tambah IBC (total ${n}) daripada memperpendek HRT, agar beban organik tidak memicu pengasaman.`}
+ $('tier').innerHTML=`<span class="badge ${c}">${t}</span>`;$('spec').innerHTML=s;
+ dampak();
+}
+function dampak(){
+ const n=+$('nk').value;$('nkv').textContent=n;
+ const{kg,hari,l1,l2}=R,lb1=l1*hari,lb2=l2*hari,tot=kg*hari*n;
+ $('dsampah').textContent=tot>=1000?fmt(tot/1000,2)+' ton':fmt(tot,0)+' kg';
+ $('dtabung').textContent='+'+rng(lb1/3*n,lb2/3*n,1,'');
+ $('dlist').innerHTML=rowsHTML([['sprout','LPG tergantikan','per bulan',rng(lb1*n,lb2*n,1,'kg')],['cloud','CO₂ dari LPG terhindar','per bulan',rng(lb1*KAL_LPG*EF_LPG*n,lb2*KAL_LPG*EF_LPG*n,0,'kg')],['coin','Hemat kantin','Rp19.000/tabung','Rp'+fmt(lb1/3*19000*n,0)+'–'+fmt(lb2/3*19000*n,0)],['coin','Nilai keekonomian','Rp42.750/tabung','Rp'+fmt(lb1/3*42750*n,0)+'–'+fmt(lb2/3*42750*n,0)]]);
+ const f=[.25,.5,.75,1,1,1];
+ $('bulan').innerHTML=f.map((x,i)=>`<li class="row" style="display:block"><div class="split"><span><b>Bulan ${i+1}</b> <span class="mut">· beban ${x*100}%</span></span><span class="v">${fmt(kg*hari*x,0)} kg · ${rng(lb1*x/3,lb2*x/3,1,'tabung')}</span></div><div class="bar"><i style="width:${x*100}%"></i></div></li>`).join('');
+}
+['kg','hari','ts','vs','y1','y2','air','hrt','ch4','kompor'].forEach(id=>$(id).addEventListener('input',hitung));
+$('nk').addEventListener('input',dampak);
+
+const H=[['galon','Galon 19 L','0,75 kg · Ø27 cm',0.75,27],['drum','Drum 200 L','15 kg · Ø58 cm',15,58]];
+$('holders').innerHTML=H.map(h=>`<button class="tile" data-h="${h[0]}">${svg(h[0]==='galon'?'bucket':'tank')}<b>${h[1]}<small>${h[2]}</small></b></button>`).join('');
+$('holders').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const h=H.find(x=>x[0]===b.dataset.h);$('berat').value=h[3];$('diam').value=h[4];tekanan()});
+function tekanan(){
+ const kgW=+$('berat').value,W=kgW*9.81,r=$('diam').value/200,A=Math.PI*r*r,p=A?W/A:0,tgt=+$('ptarget').value,add=A?Math.max(0,(tgt-p)*A/9.81):0;
+ document.querySelectorAll('#holders .tile').forEach(b=>{const h=H.find(x=>x[0]===b.dataset.h);b.classList.toggle('on',h[3]===kgW&&h[4]===+$('diam').value)});
+ $('tlist').innerHTML=rowsHTML([['gauge','Tekanan tanpa beban','P = W ÷ A',fmt(p,0)+' Pa'],['drop','Setara kolom air','',fmt(p/98.1,1)+' cm'],['box','Beban tambahan','untuk mencapai '+fmt(tgt,0)+' Pa',fmt(add,1)+' kg']]);
+}
+['berat','diam','ptarget'].forEach(id=>$(id).addEventListener('input',tekanan));
+
+const SOP=[['Pilah di sumber','Hanya nasi, lauk, sayur, dan buah. Minyak jelantah, tulang besar, plastik, dan air sabun dilarang.'],['Timbang dan isi bertahap','Bulan pertama mulai dari ¼ kapasitas dengan starter kotoran sapi, lalu naikkan perlahan.'],['Catat harian','Berat umpan, pH, suhu, dan tinggi drum gas di menu Log. pH di bawah 6,5: hentikan pengisian sementara.'],['Jaga keselamatan','Area terbuka, tanpa api di dekat unit, uji bocor air sabun tiap minggu, perangkap api terpasang.'],['Digestat','Simpan untuk pematangan. Belum diedarkan sebelum uji mutu.']];
+$('soplist').innerHTML=SOP.map(s=>`<li><span><b>${s[0]}</b><br><span class="mut">${s[1]}</span></span></li>`).join('');
+const PT=[['Padatan total (TS)','26%','Zhang et al. (2007)'],['VS/TS','87%','Zhang et al. (2007)'],['Yield CH₄','0,30–0,435 m³/kg VS','Bong et al. (2017); Zhang et al. (2007)'],['Kadar CH₄','60%','Asumsi konservatif'],['Kalor metana','35,2 MJ/m³','Forest Research (t.t.)'],['Kalor LPG','46,3 MJ/kg','Forest Research (t.t.)'],['Air; HRT','1:1; 30 hari','Asumsi desain'],['Kompor','0,47 m³/jam','Fulford (1996)'],['Tekanan suplai','1.000 Pa','Fulford (1996)'],['Kantin kecil','6,3 kg/hari','Simangunsong (2018)'],['Kantin sedang','8,98 kg/hari','Nursetyowati et al. (2024)'],['Emisi LPG','63,1 t CO₂/TJ','IPCC (2006)'],['LPG 3 kg','Rp19.000','Bisnis.com (2025)'],['Keekonomian','Rp42.750','CNBC Indonesia (2025)']];
+$('ptable').innerHTML=PT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const KEY='biogalon_log';
+let mem=[];try{mem=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){mem=[]}
+const store=L=>{mem=L;try{localStorage.setItem(KEY,JSON.stringify(L))}catch(_){}};
+const status=ph=>ph>=6.8?['Aman','ok']:ph>=6.5?['Waspada','mid']:['Bahaya asam','no'];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+ const L=mem;
+ $('ltable').innerHTML=L.length?L.map((r,i)=>[r,i]).slice(-14).reverse().map(([r,i])=>{const[s,c]=status(+r.ph);return `<li class="row"><span class="ic">${svg('drop')}</span><span class="t"><b>${esc(fmt(+r.kg||0,1))} kg · pH ${esc(fmt(+r.ph,1))}</b><span>${esc(r.tgl)} · ${esc(r.suhu)}°C · drum ${esc(r.tinggi)} cm</span></span><span class="badge ${c}">${s}</span><button class="trash" data-del="${i}" aria-label="Hapus">${svg('trash')}</button></li>`}).join(''):'<li class="row mut">Belum ada data. Tekan "Isi data simulasi" untuk melihat contoh.</li>';
+ if(L.length){const r=L[L.length-1],[s,c]=status(+r.ph);$('lstatus').innerHTML=`<span class="badge ${c}">${s}</span>`}else $('lstatus').innerHTML='<span class="badge ok">Belum ada data</span>';
+}
+$('ltable').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){const L=mem.slice();L.splice(+b.dataset.del,1);store(L);render()}});
+$('lsave').onclick=()=>{
+ const r={tgl:$('ltgl').value||ymd(new Date()),kg:+$('lkg').value,ph:+$('lph').value,suhu:+$('lsuhu').value,tinggi:+$('ltinggi').value};
+ if(!r.ph){$('lstatus').innerHTML='<span class="badge mid">Isi pH dulu</span>';return}
+ store(mem.concat([r]));render();
+};
+$('ldemo').onclick=()=>{
+ const ph=[7.2,7.1,7.0,6.9,6.7,6.4,6.6,6.8,7.0,7.1],kg=[2,2.5,3,4,5,6,0,3,4,5],d0=new Date();
+ store(ph.map((p,i)=>{const d=new Date(d0);d.setDate(d0.getDate()-9+i);return{tgl:ymd(d),kg:kg[i],ph:p,suhu:29+(i%3),tinggi:4+i}}));render();
+};
+$('ltgl').value=ymd(new Date());
+hitung();tekanan();render();
+let seen=false;try{seen=!!sessionStorage.getItem('bg_seen')}catch(_){}
+show(location.hash.slice(1)||(seen?'beranda':'welcome'));
+}
+</script>
+</body>
+</html>
