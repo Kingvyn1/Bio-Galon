@@ -6,7 +6,7 @@
 <title>BIO-GALON Modular</title>
 <meta name="theme-color" content="#55992b">
 <script>try{var t=localStorage.getItem('biogalon_theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
-<meta name="claude:search" content="Aplikasi web mobile BIO-GALON Modular untuk menghitung ukuran biodigester dari sisa makanan kantin, memperkirakan biogas dan setara LPG, mencatat pH harian, dan melihat dampak. Tampilan aplikasi ponsel hijau dengan bukit dan pohon, kartu statistik, grid menu ikon, dan navigasi bawah. Mirip aplikasi kalkulator energi terbarukan atau aplikasi daur ulang.">
+<meta name="claude:search" content="Aplikasi web mobile BIO-GALON Modular untuk menghitung ukuran biodigester dari sisa makanan kantin, memperkirakan biogas, setara LPG, dan rupiah yang dihemat, menghitung RAB dan balik modal, mencatat pH dan IA/PA dengan grafik tren, checklist SOP, panduan masalah, dan laporan bulanan. Tampilan aplikasi ponsel hijau dengan bukit dan pohon, kartu statistik, grid menu ikon, dan navigasi bawah. Mirip aplikasi kalkulator energi terbarukan atau aplikasi daur ulang.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -98,6 +98,18 @@ ol.sop li:before{content:counter(s);flex:none;width:30px;height:30px;border-radi
 .bn button.on{color:var(--g)}
 .bn .mid-btn>span{width:56px;height:56px;margin-top:-28px;border-radius:50%;background:linear-gradient(160deg,var(--g2),var(--g));color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px #39b54a66;border:4px solid var(--card)}
 .bn .mid-btn>span svg{width:28px;height:28px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border:0}.chk input{width:24px;height:24px;accent-color:var(--g);flex:none;margin-top:2px}
+.prog{height:10px;border-radius:9px;background:var(--soft);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--g2))}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sw input[type=checkbox]{width:22px;height:22px;accent-color:var(--g)}
+.rab td input{width:100%;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:16px}
+.rab td{padding:6px 4px;vertical-align:middle}.rab td:nth-child(2){white-space:normal;color:inherit;font-weight:400}
+details.q{border-bottom:1px solid var(--line);padding:10px 0}details.q summary{color:var(--ink)}details.q ol{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:var(--mut)}
+pre.rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:12px;padding:12px;margin:0}
+svg.chart{width:100%;height:auto;display:block}
+.bigrp{font-size:28px;font-weight:700;color:var(--gd);line-height:1.15}
+.src{font-size:11.5px;color:var(--mut)}
 input[aria-invalid=true]{border-color:var(--bad);background:var(--badbg)}
 .theme{position:absolute;top:18px;right:16px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:#ffffff33;color:#fff;display:grid;place-items:center;cursor:pointer}
 .theme svg{width:22px;height:22px}.theme:focus-visible{outline:3px solid #2e7dd7;outline-offset:2px}
@@ -107,7 +119,6 @@ input[aria-invalid=true]{border-color:var(--bad);background:var(--badbg)}
 /* Tablet */
 @media (min-width:600px) and (max-width:899px){
  .app,.bn{max-width:720px}
- .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
  .chips{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 /* Komputer: sidebar + dua kolom */
@@ -121,11 +132,12 @@ input[aria-invalid=true]{border-color:var(--bad);background:var(--badbg)}
  .theme{position:fixed;top:24px;right:24px;background:#0004}
  .wrap{max-width:1144px;margin:-46px auto 0;padding:0 32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
  .col{display:flex;flex-direction:column;gap:20px}.last{order:0}
+ .wrap.one{grid-template-columns:minmax(0,760px);justify-content:center}
  .card{padding:22px}
  .tile{min-height:116px}.chips .tile{min-height:0}
  .tile:hover,li[data-go]:hover{filter:brightness(1.06)}
  .bn{left:0;top:0;bottom:0;transform:none;width:240px;max-width:none;display:flex;flex-direction:column;gap:4px;padding:24px 14px;border-top:0;border-right:1px solid var(--line);overflow-y:auto}
- .bn button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:14px;min-height:46px;padding:0 12px;border-radius:12px}
+ .bn button{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;font-size:14px;min-height:42px;padding:0 12px;border-radius:12px}
  .bn button:hover{background:var(--soft)}
  .bn button.on{background:var(--soft);color:var(--gd);font-weight:600}
  .bn .desk{display:flex}.bn button[data-go=lainnya]{display:none}
@@ -148,7 +160,8 @@ main{position:relative;z-index:1}
 .night{opacity:var(--night);transform:translateY(var(--nightY))}
 .sky i,.ambient i{position:absolute;display:block;width:var(--s);height:var(--s)}
 .sky svg,.ambient svg{display:block;width:100%;height:100%;overflow:visible}
-.orb{right:68px;top:14px;--s:36px}
+.orb{right:19px;top:68px;--s:34px}
+.small a{color:var(--gd)}
 .sun{filter:drop-shadow(0 0 10px #ffe36e)}
 .moon{filter:drop-shadow(0 0 10px #fff1ae99)}
 .cloud{opacity:.4}
@@ -175,6 +188,57 @@ main{position:relative;z-index:1}
 @keyframes drift{from{transform:translate(-22px,-3px)}to{transform:translate(26px,4px)}}
 @keyframes shoot{0%{opacity:0;transform:translateX(60px)}3%{opacity:.9}12%,100%{opacity:0;transform:translateX(-120px)}}
 @media (prefers-reduced-motion:no-preference){section.on{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+
+/* ---------- Tanya AI ---------- */
+.chatlog{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;margin:10px 0}
+.chatlog:empty{display:none}
+.bub{padding:10px 12px;border-radius:14px;font-size:14px;line-height:1.5;white-space:pre-wrap;max-width:92%}
+.bub.u{align-self:flex-end;background:linear-gradient(135deg,var(--g2),var(--g));color:#fff;border-bottom-right-radius:4px}
+.bub.a{align-self:flex-start;background:var(--soft);color:var(--ink);border-bottom-left-radius:4px}
+.bub.a.off{border:1px dashed var(--line)}
+.bub .who{display:block;font-size:11px;font-weight:600;opacity:.75;margin-bottom:2px}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.qchips button{border:1px solid var(--line);background:var(--card);color:var(--gd);border-radius:999px;padding:6px 12px;font:500 12.5px/1.3 inherit;cursor:pointer;min-height:34px}
+.qchips button:hover{background:var(--soft)}
+.askrow{display:flex;gap:8px;align-items:flex-end}
+.askrow textarea{flex:1;min-height:48px;max-height:140px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:15px/1.4 inherit}
+.askrow .btn{min-height:48px;padding:8px 16px}
+.askrow .btn:disabled{opacity:.6;cursor:default}
+/* ---------- Laporan infografis ---------- */
+.rpt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid var(--soft);padding-bottom:12px}
+.rpt-kick{font-size:11px;letter-spacing:.12em;font-weight:700;color:var(--gd)}
+.rpt-head h2{margin:2px 0 4px;font-size:22px}
+.rpt-head input{border:0;border-bottom:1px dashed var(--line);background:transparent;color:var(--ink);font:500 14px inherit;padding:2px 0;min-width:0;width:220px}
+.rpt-sim{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:12.5px;margin:10px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--soft);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpi .ic{width:30px;height:30px;border-radius:9px;background:var(--card);color:var(--gd);display:grid;place-items:center;margin-bottom:4px}
+.kpi .ic svg{width:18px;height:18px}
+.kpi b{font-size:19px;color:var(--gd);line-height:1.2;overflow-wrap:anywhere}
+.kpi span{font-size:12px;color:var(--mut)}
+.rpt h3{font-size:14px;margin:16px 0 6px}
+.rpt-two{display:grid;grid-template-columns:1fr;gap:6px}
+.health{list-style:none;margin:0;padding:0}
+.health li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.health li:last-child{border:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.todo{margin:0;padding-left:20px;font-size:13.5px}.todo li{margin:4px 0}
+.rpt .src{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.rpt-act{display:flex;gap:8px;flex-wrap:wrap}
+.btn.ghost{background:var(--card);color:var(--gd);border:1px solid var(--line)}
+@media (min-width:600px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.rpt-two{grid-template-columns:1fr 1fr;gap:16px}}
+@media print{
+ :root,:root[data-theme=dark],:root:not([data-theme=light]){color-scheme:light;--bg:#fff;--card:#fff;--ink:#111;--mut:#555;--line:#d8d8d8;--soft:#f0f7f0;--gd:#1c7a30;--warn:#a85a0c;--warnbg:#fff2e2;--bad:#b83228;--badbg:#fde6e4}
+ @page{size:A4;margin:14mm}
+ .rpt-head input{border:0}.rpt-head input::placeholder{color:transparent}
+ body{background:#fff!important}
+ .bn,.hero,.theme,.noprint,#welcome,.ambient,section:not(#laporan){display:none!important}
+ .app{margin:0!important;max-width:none!important;box-shadow:none!important;padding:0!important;background:#fff!important}
+ .wrap{margin:0!important;padding:0!important;display:block!important;max-width:none!important}
+ .card.rpt{border:0;box-shadow:none;padding:0}
+ .kpis{grid-template-columns:repeat(3,1fr)}.rpt-two{grid-template-columns:1fr 1fr}
+ .kpi,.health li,svg.chart{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -195,13 +259,14 @@ main{position:relative;z-index:1}
 <button class="theme" type="button"></button>
 <main>
 <section id="beranda">
- <div class="hero"><h1>BIO-GALON Modular</h1><p>Kantin kampus · contoh data</p><div class="hillbox"></div></div>
+ <div class="hero"><h1>BIO-GALON Modular</h1><p>Kantin kampus · skenario 9 kg/hari</p><div class="hillbox"></div></div>
  <div class="wrap">
 <div class="col">
 <div class="card center">
    <div class="mut">Energi memasak per hari (estimasi)</div>
    <div class="big" id="hLpg">–</div>
    <div class="mut" id="hSub">–</div>
+   <div style="margin-top:8px"><span class="badge ok" id="hRp">–</span></div>
    <button class="btn" style="margin-top:12px" data-go="log">Catat log hari ini →</button>
   </div>
 <div class="steps" aria-label="Protokol"><span>UKUR</span>→<span>HITUNG</span>→<span>BANGUN</span>→<span>RAWAT</span></div>
@@ -209,10 +274,13 @@ main{position:relative;z-index:1}
 <div class="col">
 <div class="grid">
    <button class="tile" data-go="hitung"><span data-i="calc"></span><b>Hitung sizing</b></button>
+   <button class="tile" data-go="hemat"><span data-i="coin"></span><b>Rupiah dihemat</b></button>
+   <button class="tile" data-go="rab"><span data-i="wallet"></span><b>RAB &amp; balik modal</b></button>
+   <button class="tile" data-go="log"><span data-i="drop"></span><b>Log &amp; tren</b></button>
+   <button class="tile" data-go="sop"><span data-i="clip"></span><b>Checklist SOP</b></button>
+   <button class="tile" data-go="masalah"><span data-i="alert"></span><b>Panduan masalah</b></button>
+   <button class="tile" data-go="laporan"><span data-i="report"></span><b>Laporan bulanan</b></button>
    <button class="tile" data-go="tekanan"><span data-i="gauge"></span><b>Tekanan gas</b></button>
-   <button class="tile" data-go="sop"><span data-i="clip"></span><b>SOP harian</b></button>
-   <button class="tile" data-go="log"><span data-i="drop"></span><b>Log pH</b></button>
-   <button class="tile" data-go="dampak"><span data-i="chart"></span><b>Dampak</b></button>
    <button class="tile" data-go="sumber"><span data-i="book"></span><b>Sumber</b></button>
   </div>
 <p class="small center">Semua angka adalah estimasi berbasis literatur, bukan hasil uji lapangan.</p>
@@ -258,7 +326,7 @@ main{position:relative;z-index:1}
 </section>
 
 <section id="log">
- <div class="hero"><h1>Log harian operator</h1><p>Langkah RAWAT: umpan, pH, suhu, tinggi drum gas</p><div class="hillbox"></div></div>
+ <div class="hero"><h1>Log harian operator</h1><p>Langkah RAWAT: umpan, pH, suhu, tekanan, IA/PA</p><div class="hillbox"></div></div>
  <div class="wrap">
 <div class="col">
 <div class="card">
@@ -268,17 +336,22 @@ main{position:relative;z-index:1}
     <div><label for="lkg">Umpan (kg)</label><input type="text" inputmode="decimal" id="lkg" placeholder="5"></div>
     <div><label for="lph">pH</label><input type="text" inputmode="decimal" id="lph" placeholder="7,0"></div>
     <div><label for="lsuhu">Suhu (°C)</label><input type="text" inputmode="decimal" id="lsuhu" placeholder="30"></div>
-    <div><label for="ltinggi">Tinggi drum (cm)</label><input type="text" inputmode="decimal" id="ltinggi" placeholder="8"></div>
-    <div style="display:flex;align-items:flex-end"><button class="btn" id="lsave" style="width:100%">Simpan</button></div>
+    <div><label for="ltinggi">Tekanan (cm air)</label><input type="text" inputmode="decimal" id="ltinggi" placeholder="10"></div><div><label for="liapa">IA/PA (mingguan)</label><input type="text" inputmode="decimal" id="liapa" placeholder="0,25"></div>
+    <div style="display:flex;align-items:flex-end;grid-column:1/-1"><button class="btn" id="lsave" style="width:100%">Simpan</button></div>
+    <p class="msg" id="lmsg" role="status" style="grid-column:1/-1;margin:0"></p>
    </div>
-   <p class="msg" id="lmsg" role="status"></p>
+  </div>
+<div class="card">
+   <h2>Tren pH (14 catatan terakhir)</h2><svg class="chart" id="cph" viewBox="0 0 340 150" role="img" aria-label="Grafik tren pH"></svg>
+   <h2 style="margin-top:12px">Tren IA/PA (mingguan)</h2><svg class="chart" id="cia" viewBox="0 0 340 150" role="img" aria-label="Grafik tren IA/PA"></svg>
+   <p class="small">Garis putus-putus: batas pH 6,8 (waspada) dan 6,5 (hentikan pengisian); batas IA/PA 0,3 (Ripley et al., 1986).</p>
   </div>
 </div>
 <div class="col">
 <div class="card">
    <div class="split" style="align-items:center"><h2 style="margin:0">Riwayat</h2><button class="btn ghost" id="ldemo" style="min-height:36px;padding:6px 12px;font-size:12.5px">Isi data simulasi</button></div>
    <ul class="list" id="ltable"></ul>
-   <p class="small">Ambang awal: pH ≥ 6,8 aman; 6,5–6,8 waspada (kurangi umpan); &lt; 6,5 hentikan pengisian sementara. Data simulasi bukan hasil uji, dan tersimpan di perangkat ini saja.</p>
+   <p class="small">Ambang rancangan: pH ≥ 6,8 aman; 6,5–6,8 waspada (kurangi umpan); &lt; 6,5 hentikan pengisian. IA/PA &gt; 0,3 = waspada (Ripley et al., 1986). Data simulasi bukan hasil uji, dan tersimpan di perangkat ini saja.</p>
   </div>
 </div>
 </div>
@@ -309,7 +382,11 @@ main{position:relative;z-index:1}
 <section id="lainnya">
  <div class="hero"><h1>Menu lainnya</h1><p>Alat bantu dan rujukan</p><div class="hillbox"></div></div>
  <div class="wrap"><div class="card"><ul class="list">
-  <li class="row" tabindex="0" data-go="tekanan"><span class="ic" data-i="gauge"></span><span class="t"><b>Tekanan penampung gas</b><span>P = W ÷ A untuk galon dan drum</span></span>›</li>
+  <li class="row" tabindex="0" data-go="hemat"><span class="ic" data-i="coin"></span><span class="t"><b>Rupiah dihemat</b><span>LPG, retribusi, digestat, hemat bersih</span></span>›</li>
+  <li class="row" tabindex="0" data-go="rab"><span class="ic" data-i="wallet"></span><span class="t"><b>RAB dan balik modal</b><span>Isi harga, hitung total dan bulan balik modal</span></span>›</li>
+  <li class="row" tabindex="0" data-go="masalah"><span class="ic" data-i="alert"></span><span class="t"><b>Panduan kalau ada masalah</b><span>pH turun, bau, gas tidak keluar</span></span>›</li>
+  <li class="row" tabindex="0" data-go="laporan"><span class="ic" data-i="report"></span><span class="t"><b>Laporan bulanan</b><span>Ringkasan siap salin</span></span>›</li>
+  <li class="row" tabindex="0" data-go="tekanan"><span class="ic" data-i="gauge"></span><span class="t"><b>Tekanan penampung gas</b><span>P = W ÷ A untuk galon dan kantong gas</span></span>›</li>
   <li class="row" tabindex="0" data-go="sop"><span class="ic" data-i="clip"></span><span class="t"><b>SOP harian 5 menit</b><span>Pilah, isi bertahap, catat, aman, digestat</span></span>›</li>
   <li class="row" tabindex="0" data-go="sumber"><span class="ic" data-i="book"></span><span class="t"><b>Parameter dan sumber</b><span>Rumus dan sitasi tiap angka</span></span>›</li>
   <li class="row" tabindex="0" data-go="welcome"><span class="ic" data-i="leaf"></span><span class="t"><b>Tentang BIO-GALON</b><span>Layar sambutan</span></span>›</li>
@@ -323,15 +400,15 @@ main{position:relative;z-index:1}
 <div class="card">
    <div class="chips" id="holders" style="margin-top:0"></div>
    <div class="two">
-    <div><label for="berat">Berat penampung (kg)</label><input type="text" inputmode="decimal" id="berat" value="0,75"></div>
-    <div><label for="diam">Diameter (cm)</label><input type="text" inputmode="decimal" id="diam" value="27"></div>
+    <div><label for="berat" id="lbBerat">Berat penampung (kg)</label><input type="text" inputmode="decimal" id="berat" value="0,75"></div>
+    <div><label for="diam" id="lbDiam">Diameter (cm)</label><input type="text" inputmode="decimal" id="diam" value="27"></div>
     <div><label for="ptarget">Tekanan target (Pa)</label><input type="text" inputmode="decimal" id="ptarget" value="1000"></div>
    </div>
   </div>
 </div>
 <div class="col">
 <div class="card"><ul class="list" id="tlist"></ul>
-   <p class="small">Target 1.000 Pa (10 mbar) mengikuti rancangan kompor biogas klasik (Fulford, 1996). Galon: berat ±0,75 kg (estimasi) dan diameter ±27 cm (spesifikasi pabrikan galon 5 gallon). Letakkan beban merata di atas penampung.</p></div>
+   <p class="small">Target 1.000 Pa (10 mbar) mengikuti rancangan kompor biogas klasik (Fulford, 1996). Galon (Jenjang 1): berat 0,75–0,98 kg (estimasi) dan diameter ±27 cm (spesifikasi pabrikan). Kantong gas (Jenjang 2): beban = tekanan × luas papan; sesuaikan target dengan tekanan kerja kompor yang dibeli dan cek dengan manometer pipa U.</p></div>
 </div>
 </div>
 </section>
@@ -340,9 +417,15 @@ main{position:relative;z-index:1}
  <div class="hero"><div class="top"><button class="back" data-go="lainnya" aria-label="Kembali"><span data-i="back"></span></button><div><h1>SOP harian</h1><p>±5 menit untuk petugas kantin</p></div></div><div class="hillbox"></div></div>
  <div class="wrap">
 <div class="col">
-<div class="card"><ol class="sop" id="soplist"></ol></div>
+<div class="card">
+   <div class="split" style="align-items:center"><h2 style="margin:0">Checklist hari ini</h2><span class="badge ok" id="ckBadge">0/5</span></div>
+   <div class="prog"><i id="ckBar" style="width:0%"></i></div>
+   <div id="cklist"></div>
+   <p class="small" id="ckNote">Centang setiap langkah setelah dikerjakan. Tersimpan per tanggal di perangkat ini.</p>
+  </div>
 </div>
 <div class="col">
+<div class="card"><h2>Rincian SOP</h2><ol class="sop" id="soplist"></ol></div>
 <div class="card"><h2>Boleh masuk</h2><div class="pills"><span class="badge ok">Nasi</span><span class="badge ok">Lauk</span><span class="badge ok">Sayur</span><span class="badge ok">Buah</span></div>
    <h2 style="margin-top:12px">Dilarang</h2><div class="pills"><span class="badge no">Minyak jelantah</span><span class="badge no">Tulang besar</span><span class="badge no">Plastik</span><span class="badge no">Air sabun</span></div></div>
 </div>
@@ -360,11 +443,118 @@ main{position:relative;z-index:1}
    <li class="row">V = Q × HRT (Q = sisa makanan + air)</li>
    <li class="row">CH₄ = kg × TS × VS/TS × yield</li>
    <li class="row">Setara LPG = CH₄ × 35,2 MJ/m³ ÷ 46,3 MJ/kg</li>
-   <li class="row">P = W ÷ A (berat ÷ luas penampung)</li></ul>
+   <li class="row">P = W ÷ A (berat ÷ luas penampung); beban kantong = P × A papan</li><li class="row">Simpan gas = biogas × (1 − jam masak ÷ 24)</li></ul>
    <p class="small">Purwarupa esai KNEC 2026, Subtema 02 Energi Terbarukan Berbasis Komunitas. Angka adalah estimasi berbasis literatur, bukan hasil uji lapangan.</p>
    <div class="center" style="margin-top:10px"><button class="btn" data-go="beranda" style="min-width:120px">OK</button></div></div>
 </div>
 </div>
+</section>
+
+<section id="hemat">
+ <div class="hero"><div class="top"><button class="back" data-go="beranda" aria-label="Kembali"><span data-i="back"></span></button><div><h1>Rupiah dihemat</h1><p>Per bulan, mengikuti menu Hitung</p></div></div><div class="hillbox"></div></div>
+ <div class="wrap">
+<div class="col">
+<div class="card center">
+   <div class="mut" id="rNetLbl">Hemat bersih kantin per bulan</div>
+   <div class="bigrp" id="rNet">–</div>
+   <div class="mut" id="rNetSub">–</div>
+   <div class="two" style="margin-top:12px">
+    <div class="card" style="margin:0;padding:10px"><div class="mut">Per hari</div><b id="rDay" style="color:var(--gd)">–</b></div>
+    <div class="card" style="margin:0;padding:10px"><div class="mut">Per tahun</div><b id="rYear" style="color:var(--gd)">–</b></div>
+   </div>
+  </div>
+<div class="card"><h2>Rincian per bulan</h2><ul class="list" id="rList"></ul>
+   <p class="small" id="rPayback"></p></div>
+<div class="card"><h2>Hemat nyata dari log</h2><p class="mut" id="rLog" style="margin:0">–</p></div>
+</div>
+<div class="col">
+<div class="card">
+   <h2>Komponen yang dihitung</h2>
+   <label class="sw"><span><b>LPG tergantikan</b><br><span class="src">Selalu dihitung</span></span><input type="checkbox" checked disabled></label>
+   <label class="sw"><span><b>Retribusi/angkut sampah terhindar</b><br><span class="src">Proksi tarif Kota Tangerang; tarif Tangsel belum ditemukan</span></span><input type="checkbox" id="onRet" checked></label>
+   <label class="sw"><span><b>Nilai digestat sebagai pupuk</b><br><span class="src">Aktifkan hanya bila digestat sudah lolos uji mutu</span></span><input type="checkbox" id="onDig"></label>
+   <details style="margin-top:10px"><summary>Ubah asumsi harga</summary>
+    <div class="two">
+     <div><label for="pLpg">LPG 3 kg eceran (Rp/tabung)</label><input type="text" inputmode="decimal" id="pLpg" value="19000"></div>
+     <div><label for="pEko">LPG 3 kg keekonomian (Rp/tabung)</label><input type="text" inputmode="decimal" id="pEko" value="42750"></div>
+     <div><label for="pRit">Retribusi (Rp per rit)</label><input type="text" inputmode="decimal" id="pRit" value="175000"></div>
+     <div><label for="pM3">Volume per rit (m³)</label><input type="text" inputmode="decimal" id="pM3" value="6"></div>
+     <div><label for="pRho">Densitas sisa makanan (kg/m³)</label><input type="text" inputmode="decimal" id="pRho" value="275"></div>
+     <div><label for="pPupuk">Pupuk organik (Rp/kg)</label><input type="text" inputmode="decimal" id="pPupuk" value="640"></div>
+     <div><label for="pOps">Biaya operasional (Rp/bulan)</label><input type="text" inputmode="decimal" id="pOps" value="0"></div>
+    </div>
+    <p class="small">Biaya operasional otomatis memakai total RAB bila sudah diisi di menu RAB.</p>
+   </details>
+  </div>
+<div class="card"><h2>Sumber harga</h2><ul class="src" style="padding-left:18px;margin:0">
+   <li>LPG 3 kg eceran Banten ±Rp19.000/tabung: Bisnis.com (3 Juli 2025).</li>
+   <li>Harga keekonomian LPG 3 kg Rp42.750/tabung: CNBC Indonesia (1 November 2025).</li>
+   <li>Retribusi sampah restoran/rumah makan Rp175.000 per rit (6 m³): Pemkot Tangerang, Perda Kota Tangerang No. 6 Tahun 2022 (tangerangkota.go.id, 5 Agustus 2025). Dipakai sebagai proksi karena tarif Tangsel belum ditemukan.</li>
+   <li>Densitas sisa makanan 463 lb/yd³ ≈ 275 kg/m³: US EPA (2016), <i>Volume-to-weight conversion factors for solid waste</i>.</li>
+   <li>HET pupuk organik bersubsidi Rp640/kg, berlaku 22 Oktober 2025: Bisnis.com (31 Oktober 2025). Dipakai sebagai proksi nilai padatan digestat.</li>
+  </ul></div>
+</div>
+</div>
+</section>
+
+<section id="rab">
+ <div class="hero"><div class="top"><button class="back" data-go="beranda" aria-label="Kembali"><span data-i="back"></span></button><div><h1>RAB dan balik modal</h1><p>Isi harga dari toko atau marketplace</p></div></div><div class="hillbox"></div></div>
+ <div class="wrap">
+<div class="col">
+<div class="card">
+   <div class="two">
+    <div><div class="mut">Total investasi</div><div class="bigrp" id="rabInv">Rp0</div></div>
+    <div><div class="mut">Operasional/bulan</div><div class="bigrp" id="rabOps">Rp0</div></div>
+   </div>
+   <p class="mut" id="rabPay" style="margin:10px 0 0">–</p>
+  </div>
+<div class="card"><h2>Investasi</h2><table class="rab"><thead><tr><th style="width:2em">No</th><th>Komponen</th><th style="width:4.5em">Jml</th><th style="width:7.5em">Harga satuan</th></tr></thead><tbody id="rabI"></tbody></table></div>
+</div>
+<div class="col">
+<div class="card"><h2>Operasional per bulan</h2><table class="rab"><thead><tr><th style="width:2em">No</th><th>Komponen</th><th style="width:4.5em">Jml</th><th style="width:7.5em">Harga satuan</th></tr></thead><tbody id="rabO"></tbody></table>
+   <p class="small">Daftar komponen sama dengan Lampiran 4. Isian tersimpan di perangkat ini. <a href="#" id="rabClear">Kosongkan</a></p></div>
+</div>
+</div>
+</section>
+
+<section id="masalah">
+ <div class="hero"><div class="top"><button class="back" data-go="lainnya" aria-label="Kembali"><span data-i="back"></span></button><div><h1>Panduan masalah</h1><p>Langkah cepat untuk operator</p></div></div><div class="hillbox"></div></div>
+ <div class="wrap one"><div class="col">
+  <div class="card" id="aiCard">
+   <div class="split" style="align-items:center"><h2 style="margin:0">Tanya asisten BIO-GALON</h2><span class="badge mid" id="aiMode">Memeriksa…</span></div>
+   <p class="small" id="aiNote" style="margin-top:4px">Tanyakan masalah di unit Anda. Jawaban dibatasi pada SOP dan parameter BIO-GALON.</p>
+   <div class="chatlog" id="chat" aria-live="polite"></div>
+   <div class="qchips" id="aiChips"></div>
+   <div class="askrow"><textarea id="aiQ" rows="2" maxlength="500" aria-label="Pertanyaan untuk asisten" placeholder="Contoh: pH 6,4 dan ada bau, apa yang harus saya lakukan?"></textarea><button class="btn" id="aiSend" type="button">Kirim</button></div>
+   <label class="sw" style="border:0;padding-bottom:0"><span class="small" style="margin:0">Sertakan 3 catatan log terakhir sebagai konteks</span><input type="checkbox" id="aiCtx" checked></label>
+  </div>
+  <div class="card"><h2>Panduan cepat (offline)</h2><div id="qlist"></div></div>
+  <p class="small">Panduan dan jawaban asisten adalah alat bantu, bukan pengganti pengawasan. Hubungi dosen pembina bila masalah berlanjut lebih dari 3 hari atau menyangkut kebocoran gas.</p>
+ </div></div>
+</section>
+
+<section id="laporan">
+ <div class="hero"><div class="top"><button class="back" data-go="lainnya" aria-label="Kembali"><span data-i="back"></span></button><div><h1>Laporan bulanan</h1><p>Untuk pengelola kampus dan kantin</p></div></div><div class="hillbox"></div></div>
+ <div class="wrap one"><div class="col">
+  <div class="card noprint"><div class="rpt-act"><button class="btn" id="printRep" type="button"><span data-i="report"></span>Cetak / simpan PDF</button><button class="btn ghost" id="copyRep" type="button">Salin teks</button></div><p class="small" id="copyMsg"></p></div>
+  <article class="card rpt" id="rptCard">
+   <div class="rpt-head">
+    <div style="min-width:0"><div class="rpt-kick">LAPORAN BULANAN BIO-GALON</div><h2 id="rBulan">–</h2>
+     <label class="mut" style="font-size:13px">Kantin: <input id="kantinNama" placeholder="ketik nama kantin" maxlength="60"></label></div>
+    <span class="badge" id="rStatus">–</span>
+   </div>
+   <p class="rpt-sim" id="rSim" hidden></p>
+   <div class="kpis" id="rKpi"></div>
+   <div class="rpt-two">
+    <div><h3>Umpan per hari (kg)</h3><svg class="chart" id="rBar" viewBox="0 0 340 150" role="img" aria-label="Grafik umpan harian"></svg></div>
+    <div><h3>pH harian</h3><svg class="chart" id="rPh" viewBox="0 0 340 150" role="img" aria-label="Grafik pH harian"></svg></div>
+   </div>
+   <h3>Kesehatan digester</h3><ul class="health" id="rHealth"></ul>
+   <h3>Tindak lanjut bulan depan</h3><ol class="todo" id="rTodo"></ol>
+   <p class="src" id="rFoot"></p>
+  </article>
+  <details class="card noprint"><summary>Versi teks</summary><pre class="rep" id="rep" style="margin-top:10px"></pre></details>
+ </div></div>
 </section>
 
 </main>
@@ -375,8 +565,12 @@ main{position:relative;z-index:1}
  <button data-go="hitung" class="mid-btn" aria-label="Hitung"><span data-i="recycle"></span><b class="lbl" style="font-weight:inherit">Hitung sizing</b></button>
  <button data-go="dampak"><span data-i="chart"></span>Dampak</button>
  <button data-go="lainnya"><span data-i="menu"></span>Lainnya</button>
+ <button class="desk" data-go="hemat"><span data-i="coin"></span>Rupiah dihemat</button>
+ <button class="desk" data-go="rab"><span data-i="wallet"></span>RAB &amp; balik modal</button>
  <button class="desk" data-go="tekanan"><span data-i="gauge"></span>Tekanan gas</button>
  <button class="desk" data-go="sop"><span data-i="clip"></span>SOP harian</button>
+ <button class="desk" data-go="masalah"><span data-i="alert"></span>Panduan masalah</button>
+ <button class="desk" data-go="laporan"><span data-i="report"></span>Laporan bulanan</button>
  <button class="desk" data-go="sumber"><span data-i="book"></span>Sumber</button>
 </nav>
 </div>
@@ -402,6 +596,10 @@ const I={
  sprout:'<path d="M12 21v-8M12 13c-4 0-7-3-7-8 5 0 7 3 7 8zM12 13c4 0 7-3 7-7-5 0-7 2-7 7z"/>',
  cloud:'<path d="M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 0 1-1 6z"/>',
  coin:'<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v11"/>',
+ wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/>',
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/>',
+ report:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
  recycle:'<path d="M7 19H4.5a1.5 1.5 0 0 1-1.3-2.2L5 13.5M10 19h7.5a1.5 1.5 0 0 0 1.3-2.2l-1.6-2.8M8 4.8 9.7 2a1.5 1.5 0 0 1 2.6 0l3.7 6.4M5 13.5 3 12.5l3.6-1.2L8 15M17.2 14l.2-2.3-3 2.2M16 8.4l1.9-.9-.7 3.7L13.6 9"/>'
 };
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
@@ -426,7 +624,7 @@ document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=svg(e.dataset.i)})
 const $=id=>document.getElementById(id);
 const fmt=(x,d=2)=>x.toLocaleString('id-ID',{maximumFractionDigits:d,minimumFractionDigits:0});
 const rng=(a,b,d,u)=>`${fmt(a,d)}–${fmt(b,d)}${u?' '+u:''}`;
-const IBC_WORK=750,KAL_CH4=35.2,KAL_LPG=46.3,EF_LPG=0.0631;
+const IBC_WORK=600,KAL_CH4=35.2,KAL_LPG=46.3,EF_LPG=0.0631;
 const rowsHTML=rows=>rows.map(r=>`<li class="row"><span class="ic">${svg(r[0])}</span><span class="t"><b>${r[1]}</b><span>${r[2]}</span></span><span class="v">${r[3]}</span></li>`).join('');
 let R={};
 // angka boleh pakai koma atau titik; nilai tidak valid diganti nilai bawaan
@@ -442,13 +640,14 @@ document.querySelectorAll('.theme').forEach(b=>b.onclick=()=>{const t=isDark()?'
 if(mq.addEventListener)mq.addEventListener('change',paintTheme);
 paintTheme();
 
-const VIEWS=['beranda','hitung','log','dampak','lainnya','tekanan','sop','sumber'];
+const VIEWS=['beranda','hitung','log','dampak','lainnya','tekanan','sop','sumber','hemat','rab','masalah','laporan'];
 function show(v){
  const w=v==='welcome';$('welcome').classList.toggle('on',w);document.querySelector('.app').inert=w;
  if(w)v='beranda';
  if(!VIEWS.includes(v))v='beranda';
  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===v));
- const nav=window.innerWidth<900&&['tekanan','sop','sumber'].includes(v)?'lainnya':v;
+ const nav=window.innerWidth<900?({tekanan:'lainnya',sop:'lainnya',sumber:'lainnya',hemat:'beranda',rab:'beranda',masalah:'lainnya',laporan:'lainnya'}[v]||v):v;
+ if(v==='laporan')laporan();if(v==='hemat')hemat();if(v==='rab')rabRender();
  document.querySelectorAll('.bn button').forEach(b=>b.classList.toggle('on',b.dataset.go===nav));
  window.scrollTo(0,0);
 }
@@ -459,7 +658,7 @@ window.matchMedia('(min-width:900px)').addEventListener?.('change',()=>show(loca
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 $('mulai').onclick=()=>{try{sessionStorage.setItem('bg_seen','1')}catch(_){} go('beranda')};
 
-const P=[['bucket','Ember edukasi','0,15 kg',0.15],['box','Kantin kecil','6,3 kg',6.3],['tank','Kantin sedang','9 kg',9],['flame','Batas 1 IBC','12,5 kg',12.5]];
+const P=[['bucket','Ember edukasi','0,15 kg',0.15],['box','Kantin kecil','6,3 kg',6.3],['tank','Kantin sedang','9 kg',9],['flame','Batas 1 IBC','10 kg',10]];
 $('presets').innerHTML=P.map(p=>`<button class="tile" data-kg="${p[3]}">${svg(p[0])}<b>${p[1]}<small>${p[2]}/hari</small></b></button>`).join('');
 $('presets').addEventListener('click',e=>{const b=e.target.closest('[data-kg]');if(b){$('kg').value=b.dataset.kg;hitung()}});
 
@@ -471,21 +670,21 @@ function hitung(){
  $('pmsg').textContent=document.querySelector('details [aria-invalid=true]')?'Isian bertanda merah tidak valid, jadi dipakai nilai bawaan.':'';
  const Q=kg*(1+air),V=Q*hrt,VS=kg*ts*vs;
  const m1=VS*y1,m2=VS*y2,g1=m1/ch4p,g2=m2/ch4p,l1=m1*KAL_CH4/KAL_LPG,l2=m2*KAL_CH4/KAL_LPG,j1=g1/komp,j2=g2/komp;
- R={kg,hari,l1,l2};
+ R={kg,hari,l1,l2,g1,g2,ts};
  const gas=g2<0.1?rng(g1*1000,g2*1000,0,'L'):rng(g1,g2,2,'m³');
  const jam=j2<1?rng(j1*60,j2*60,0,'menit'):rng(j1,j2,1,'jam');
  const lpg=l2<0.05?rng(l1*1000,l2*1000,0,'g'):rng(l1,l2,2,'kg');
- $('hasil').innerHTML=rowsHTML([['drop','Umpan harian','sisa makanan + air',fmt(Q,1)+' L'],['tank','Volume kerja digester','V = Q × HRT',fmt(V,0)+' L'],['sprout','Metana per hari','CH₄',m2<0.1?rng(m1*1000,m2*1000,0,'L'):rng(m1,m2,2,'m³')],['cloud','Biogas per hari',fmt(ch4,1)+'% CH₄',gas],['flame','Nyala kompor','per hari',jam],['coin','Setara LPG','per hari',lpg],['box','Tabung LPG 3 kg','per bulan',rng(l1*hari/3,l2*hari/3,1,'')]]);
+ $('hasil').innerHTML=rowsHTML([['drop','Umpan harian','sisa makanan + air',fmt(Q,1)+' L'],['tank','Volume kerja digester','V = Q × HRT',fmt(V,0)+' L'],['sprout','Metana per hari','CH₄',m2<0.1?rng(m1*1000,m2*1000,0,'L'):rng(m1,m2,2,'m³')],['cloud','Biogas per hari',fmt(ch4,1)+'% CH₄',gas],['flame','Nyala kompor','per hari',jam],['coin','Setara LPG','per hari',lpg],['box','Simpan gas','bila dipakai dalam 1 sesi masak',Math.max(0,g2*(1-j2/24))<0.1?rng(Math.max(0,g1*(1-j1/24))*1000,Math.max(0,g2*(1-j2/24))*1000,0,'L'):rng(Math.max(0,g1*(1-j1/24)),Math.max(0,g2*(1-j2/24)),2,'m³')],['box','Tabung LPG 3 kg','per bulan',rng(l1*hari/3,l2*hari/3,1,'')]]);
  $('lpgTop').textContent='+'+lpg;
  $('hLpg').textContent='+'+lpg+' LPG';
  $('hSub').textContent=`dari ${fmt(kg,2)} kg sisa makanan · biogas ${gas} · kompor ${jam}`;
  let t,c,s;
- if(V<=15){t='Tingkat 1 · BIO-GALON';c='mid';s='Ember 25 L (volume kerja 10–15 L) + galon 19 L terbalik sebagai drum apung mini. Cocok untuk belajar dan uji parameter, <b>bukan pengganti LPG</b>.'}
- else if(V<100){t='Antara tingkat 1 dan 2';c='mid';s='Terlalu sedikit untuk IBC dan terlalu banyak untuk ember. Pertimbangkan drum 120–200 L, atau gabungkan sisa makanan beberapa kantin.'}
- else if(V<=IBC_WORK){t='Tingkat 2 · 1 IBC';c='ok';s=`IBC 1.000 L (volume kerja ±750 L, terisi ${fmt(V/IBC_WORK*100,0)}%) + drum 200 L terbalik di bak air atau kantong gas + kolom steel wool + perangkap air + kompor biogas.`}
- else{const n=Math.ceil(V/IBC_WORK);t=`Tingkat 2 · ${n} IBC`;c='no';s=`Volume ${fmt(V,0)} L melebihi satu IBC. Tambah IBC (total ${n}) daripada memperpendek HRT, agar beban organik tidak memicu pengasaman.`}
+ if(V<=15){t='Jenjang 1 · BIO-GALON';c='mid';s='Ember 25 L (volume kerja 10–15 L) + galon 19 L terbalik sebagai drum apung mini. Cocok untuk belajar dan uji parameter, <b>bukan pengganti LPG</b>.'}
+ else if(V<100){t='Antara jenjang 1 dan 2';c='mid';s='Terlalu sedikit untuk IBC dan terlalu banyak untuk ember. Pertimbangkan drum 120–200 L, atau gabungkan sisa makanan beberapa kantin.'}
+ else if(V<=IBC_WORK){t='Jenjang 2 · 1 IBC';c='ok';s=`IBC 1.000 L (volume kerja efektif ±600 L, terisi ${fmt(V/IBC_WORK*100,0)}%) + kantong gas 1 m³ dengan papan pemberat + perangkap air + kolom steel wool + katup pelepas water-seal + manometer pipa U + perangkap api + kompor biogas.`}
+ else{const n=Math.ceil(V/IBC_WORK);t=`Jenjang 2 · ${n} IBC`;c='no';s=`Volume ${fmt(V,0)} L melebihi satu IBC. Tambah IBC (total ${n}) daripada memperpendek HRT, agar beban organik tidak memicu pengasaman.`}
  $('tier').innerHTML=`<span class="badge ${c}">${t}</span>`;$('spec').innerHTML=s;
- dampak();
+ dampak();hemat();
 }
 function dampak(){
  const n=+$('nk').value;$('nkv').textContent=n;
@@ -499,25 +698,26 @@ function dampak(){
 ['kg','hari','ts','vs','y1','y2','air','hrt','ch4','kompor'].forEach(id=>$(id).addEventListener('input',hitung));
 $('nk').addEventListener('input',dampak);
 
-const H=[['galon','Galon 19 L','0,75 kg · Ø27 cm',0.75,27],['drum','Drum 200 L','15 kg · Ø58 cm',15,58]];
-$('holders').innerHTML=H.map(h=>`<button class="tile" data-h="${h[0]}">${svg(h[0]==='galon'?'bucket':'tank')}<b>${h[1]}<small>${h[2]}</small></b></button>`).join('');
-$('holders').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const h=H.find(x=>x[0]===b.dataset.h);$('berat').value=String(h[3]).replace('.',',');$('diam').value=h[4];tekanan()});
+const H=[['galon','Galon 19 L','Jenjang 1 · Ø27 cm',0.75,27],['papan','Kantong gas','Jenjang 2 · papan 0,6 m²',0,0.6]];let mode='galon';
+$('holders').innerHTML=H.map(h=>`<button class="tile" data-h="${h[0]}">${svg(h[0]==='galon'?'bucket':'box')}<b>${h[1]}<small>${h[2]}</small></b></button>`).join('');
+$('holders').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const h=H.find(x=>x[0]===b.dataset.h);mode=h[0];$('berat').value=String(h[3]).replace('.',',');$('diam').value=String(h[4]).replace('.',',');$('lbDiam').textContent=mode==='papan'?'Luas papan (m²)':'Diameter (cm)';$('lbBerat').textContent=mode==='papan'?'Berat papan (kg)':'Berat penampung (kg)';tekanan()});
 function tekanan(){
- const kgW=num('berat',0,1000),dm=num('diam',1,500),W=kgW*9.81,r=dm/200,A=Math.PI*r*r,p=W/A,tgt=num('ptarget',0,20000),add=Math.max(0,(tgt-p)*A/9.81);
- document.querySelectorAll('#holders .tile').forEach(b=>{const h=H.find(x=>x[0]===b.dataset.h);b.classList.toggle('on',h[3]===kgW&&h[4]===dm)});
- $('tlist').innerHTML=rowsHTML([['gauge','Tekanan tanpa beban','P = W ÷ A',fmt(p,0)+' Pa'],['drop','Setara kolom air','',fmt(p/98.1,1)+' cm'],['box','Beban tambahan','untuk mencapai '+fmt(tgt,0)+' Pa',fmt(add,1)+' kg']]);
+ const papan=mode==='papan';let dm=parse($('diam').value);const okD=papan?dm>=.05&&dm<=20:dm>=1&&dm<=500;$('diam').setAttribute('aria-invalid',!okD);if(!okD)dm=papan?.6:27;
+ const kgW=num('berat',0,1000),W=kgW*9.81,r=dm/200,A=papan?dm:Math.PI*r*r,p=W/A,tgt=num('ptarget',0,20000),add=Math.max(0,(tgt-p)*A/9.81);
+ document.querySelectorAll('#holders .tile').forEach(b=>{const h=H.find(x=>x[0]===b.dataset.h);b.classList.toggle('on',h[0]===mode)});
+ $('tlist').innerHTML=rowsHTML([['gauge','Tekanan tanpa beban','P = W ÷ A',fmt(p,0)+' Pa'],['drop','Setara kolom air','',fmt(p/98.1,1)+' cm'],['box','Beban tambahan','untuk mencapai '+fmt(tgt,0)+' Pa',fmt(add,1)+' kg'],['gauge','Katup pelepas','pipa tercelup (1,5 × target)',fmt(tgt*1.5/98.1,0)+' cm air']]);
 }
 ['berat','diam','ptarget'].forEach(id=>$(id).addEventListener('input',tekanan));
 
-const SOP=[['Pilah di sumber','Hanya nasi, lauk, sayur, dan buah. Minyak jelantah, tulang besar, plastik, dan air sabun dilarang.'],['Timbang dan isi bertahap','Bulan pertama mulai dari ¼ kapasitas dengan starter kotoran sapi, lalu naikkan perlahan.'],['Catat harian','Berat umpan, pH, suhu, dan tinggi drum gas di menu Log. pH di bawah 6,5: hentikan pengisian sementara.'],['Jaga keselamatan','Area terbuka, tanpa api di dekat unit, uji bocor air sabun tiap minggu, perangkap api terpasang.'],['Digestat','Simpan untuk pematangan. Belum diedarkan sebelum uji mutu.']];
+const SOP=[['Pilah di sumber','Hanya nasi, lauk, sayur, dan buah. Minyak jelantah, tulang besar, plastik, dan air sabun dilarang.'],['Timbang dan isi bertahap','Bulan pertama mulai dari ¼ kapasitas dengan starter kotoran sapi, lalu naikkan perlahan.'],['Pantau dan catat','Harian: berat umpan, pH, suhu, tekanan manometer. Mingguan: titrasi IA/PA; bila > 0,3 kurangi umpan separuh dan uji ulang. pH di bawah 6,5: hentikan pengisian sementara.'],['Jaga keselamatan','Area terbuka, tanpa api di dekat unit, uji bocor air sabun tiap minggu, cek air di katup pelepas dan perangkap api.'],['Digestat','±18 L per hari pada 9 kg/hari. Tampung di 2 drum tertutup bergantian; dipakai kebun kampus hanya setelah lolos uji mutu.']];
 $('soplist').innerHTML=SOP.map(s=>`<li><span><b>${s[0]}</b><br><span class="mut">${s[1]}</span></span></li>`).join('');
-const PT=[['Padatan total (TS)','26%','Zhang et al. (2007)'],['VS/TS','87%','Zhang et al. (2007)'],['Yield CH₄','0,30–0,435 m³/kg VS','Bong et al. (2017); Zhang et al. (2007)'],['Kadar CH₄','60%','Asumsi konservatif'],['Kalor metana','35,2 MJ/m³','Forest Research (t.t.)'],['Kalor LPG','46,3 MJ/kg','Forest Research (t.t.)'],['Air; HRT','1:1; 30 hari','Asumsi desain'],['Kompor','0,47 m³/jam','Fulford (1996)'],['Tekanan suplai','1.000 Pa','Fulford (1996)'],['Kantin kecil','6,3 kg/hari','Simangunsong (2018)'],['Kantin sedang','8,98 kg/hari','Nursetyowati et al. (2024)'],['Emisi LPG','63,1 t CO₂/TJ','IPCC (2006)'],['LPG 3 kg','Rp19.000','Bisnis.com (2025)'],['Keekonomian','Rp42.750','CNBC Indonesia (2025)']];
+const PT=[['Padatan total (TS)','26%','Zhang et al. (2007)'],['VS/TS','87%','Zhang et al. (2007)'],['Yield CH₄','0,30–0,435 m³/kg VS','Bong et al. (2017); Zhang et al. (2007)'],['Kadar CH₄','60%','Asumsi konservatif'],['Kalor metana','35,2 MJ/m³','Forest Research (t.t.)'],['Kalor LPG','46,3 MJ/kg','Forest Research (t.t.)'],['Air; HRT','1:1; 30 hari','Asumsi desain'],['Volume kerja IBC','±600 L (batas ±10 kg/hari)','Asumsi desain'],['IA/PA','> 0,3 = gangguan','Ripley et al. (1986)'],['Kompor','0,47 m³/jam','Fulford (1996)'],['Tekanan suplai','1.000 Pa','Fulford (1996)'],['Kantin kecil','6,3 kg/hari (skenario)','Simangunsong (2018)'],['Kantin sedang','8,98 kg/hari (skenario)','Nursetyowati et al. (2024)'],['Emisi LPG','63,1 t CO₂/TJ','IPCC (2006)'],['LPG 3 kg','Rp19.000','Bisnis.com (2025a)'],['Retribusi sampah','Rp175.000/rit 6 m³','Pemkot Tangerang (2025), proksi'],['Densitas sisa makanan','±275 kg/m³','US EPA (2016)'],['Pupuk organik','Rp640/kg','Bisnis.com (2025b), HET subsidi'],['Keekonomian','Rp42.750','CNBC Indonesia (2025)']];
 $('ptable').innerHTML=PT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
 const KEY='biogalon_log';
 let mem=[];try{mem=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){mem=[]}
 const store=L=>{mem=L;try{localStorage.setItem(KEY,JSON.stringify(L))}catch(_){}};
-const status=ph=>ph>=6.8?['Aman','ok']:ph>=6.5?['Waspada','mid']:['Bahaya asam','no'];
+const status=(ph,ia)=>ph<6.5?['Bahaya asam','no']:(ph<6.8||ia>0.3)?['Waspada','mid']:['Aman','ok'];
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cell=(v,u)=>v===null||v===undefined||v===''?'–':esc(fmt(+v,1))+u;
@@ -525,18 +725,20 @@ const note=(t,bad)=>{$('lmsg').textContent=t;$('lmsg').style.color=bad?'var(--ba
 function render(){
  // urut menurut tanggal, supaya status memakai catatan terbaru
  const L=mem.map((r,i)=>[r,i]).sort((a,b)=>String(a[0].tgl).localeCompare(String(b[0].tgl))||a[1]-b[1]);
- $('ltable').innerHTML=L.length?L.slice(-14).reverse().map(([r,i])=>{const[s,c]=status(+r.ph);return `<li class="row"><span class="ic">${svg('drop')}</span><span class="t"><b>${cell(r.kg,' kg')} · pH ${esc(fmt(+r.ph,2))}</b><span>${esc(r.tgl)} · ${cell(r.suhu,'°C')} · drum ${cell(r.tinggi,' cm')}${r.sim?' · simulasi':''}</span></span><span class="badge ${c}">${s}</span><button class="trash" data-del="${i}" aria-label="Hapus catatan ${esc(r.tgl)}">${svg('trash')}</button></li>`}).join(''):'<li class="row mut">Belum ada data. Tekan "Isi data simulasi" untuk melihat contoh.</li>';
- if(L.length){const[s,c]=status(+L[L.length-1][0].ph);$('lstatus').innerHTML=`<span class="badge ${c}">${s}</span>`}else $('lstatus').innerHTML='<span class="badge ok">Belum ada data</span>';
+ setTimeout(()=>{tren();hemat()},0);
+ $('ltable').innerHTML=L.length?L.slice(-14).reverse().map(([r,i])=>{const[s,c]=status(+r.ph,+r.iapa||0);return `<li class="row"><span class="ic">${svg('drop')}</span><span class="t"><b>${cell(r.kg,' kg')} · pH ${esc(fmt(+r.ph,2))}</b><span>${esc(r.tgl)} · ${cell(r.suhu,'°C')} · ${cell(r.tinggi,' cm air')}${r.iapa?' · IA/PA '+esc(fmt(+r.iapa,2)):''}${r.sim?' · simulasi':''}</span></span><span class="badge ${c}">${s}</span><button class="trash" data-del="${i}" aria-label="Hapus catatan ${esc(r.tgl)}">${svg('trash')}</button></li>`}).join(''):'<li class="row mut">Belum ada data. Tekan "Isi data simulasi" untuk melihat contoh.</li>';
+ if(L.length){// IA/PA diukur mingguan: pakai hasil terakhir sampai diuji ulang
+ const ia=[...L].reverse().find(x=>+x[0].iapa>0),[s,c]=status(+L[L.length-1][0].ph,ia?+ia[0].iapa:0);$('lstatus').innerHTML=`<span class="badge ${c}">${s}</span>`}else $('lstatus').innerHTML='<span class="badge ok">Belum ada data</span>';
 }
 $('ltable').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){const L=mem.slice();L.splice(+b.dataset.del,1);store(L);render();note('Catatan dihapus.')}});
 $('lsave').onclick=()=>{
  let bad=false;
  const read=(id,min,max)=>{const el=$(id),empty=el.value.trim()==='',x=parse(el.value),ok=empty||(x>=min&&x<=max);el.setAttribute('aria-invalid',!ok);if(!ok)bad=true;return empty?null:x};
- const r={tgl:$('ltgl').value||ymd(new Date()),kg:read('lkg',0,1000),ph:read('lph',0,14),suhu:read('lsuhu',0,80),tinggi:read('ltinggi',0,500)};
+ const r={tgl:$('ltgl').value||ymd(new Date()),kg:read('lkg',0,1000),ph:read('lph',0,14),suhu:read('lsuhu',0,80),tinggi:read('ltinggi',0,500),iapa:read('liapa',0,5)};
  if(bad)return note('Periksa isian bertanda merah (pH 0–14).',true);
  if(r.ph===null){$('lph').setAttribute('aria-invalid',true);return note('pH wajib diisi.',true)}
  store(mem.concat([r]));render();
- ['lkg','lph','lsuhu','ltinggi'].forEach(id=>$(id).value='');
+ ['lkg','lph','lsuhu','ltinggi','liapa'].forEach(id=>$(id).value='');
  note('Catatan tersimpan.');
 };
 let armed=0;
@@ -546,10 +748,256 @@ $('ldemo').onclick=()=>{
  if(mem.some(r=>!r.sim)&&!armed){btn.textContent='Ketuk lagi untuk menimpa';note('Catatan Anda akan diganti data simulasi.',true);armed=setTimeout(()=>{armed=0;btn.textContent='Isi data simulasi';note('')},4000);return}
  clearTimeout(armed);armed=0;btn.textContent='Isi data simulasi';
  const ph=[7.2,7.1,7.0,6.9,6.7,6.4,6.6,6.8,7.0,7.1],kg=[2,2.5,3,4,5,6,0,3,4,5],d0=new Date();
- store(ph.map((p,i)=>{const d=new Date(d0);d.setDate(d0.getDate()-9+i);return{tgl:ymd(d),kg:kg[i],ph:p,suhu:29+(i%3),tinggi:4+i,sim:true}}));render();note('Data simulasi terisi.');
+ store(ph.map((p,i)=>{const d=new Date(d0);d.setDate(d0.getDate()-9+i);return{tgl:ymd(d),kg:kg[i],ph:p,suhu:29+(i%3),tinggi:9+(i%3),iapa:[0,0,0.22,0,0,0.38,0,0,0.26,0][i],sim:true}}));render();note('Data simulasi terisi.');
 };
+/* ===== Rupiah dihemat ===== */
+const rupiah=v=>{const x=parse(String(v).replace(/[.\s]|Rp/g,''));return x>=0?x:0};
+const price=id=>{const el=$(id),t=el.value.trim().replace(/[.\s]|Rp/g,''),ok=t===''||parse(t)>=0;el.setAttribute('aria-invalid',!ok);return rupiah(ok?el.value:el.defaultValue)};
+const rp=x=>(Math.round(x)<0?'−':'')+'Rp'+fmt(Math.abs(Math.round(x)),0);
+const rr=(a,b)=>Math.round(a)===Math.round(b)?rp(a):a<0||b<0?rp(a)+' s.d. '+rp(b):rp(a)+'–'+fmt(Math.round(b),0);
+const SET='biogalon_hemat';
+const HID=['pLpg','pEko','pRit','pM3','pRho','pPupuk','pOps'];
+try{const o=JSON.parse(localStorage.getItem(SET)||'{}');HID.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.onRet!=null)$('onRet').checked=o.onRet;if(o.onDig!=null)$('onDig').checked=o.onDig}catch(_){}
+const saveSet=()=>{try{const o={};HID.forEach(k=>o[k]=$(k).value);o.onRet=$('onRet').checked;o.onDig=$('onDig').checked;localStorage.setItem(SET,JSON.stringify(o))}catch(_){}};
+function money(kgDay,days){
+ const{kg,l1,l2,g1,g2,ts}=R,f=kg>0?1/kg:0;
+ const lp1=l1*f*kgDay*days,lp2=l2*f*kgDay*days;
+ const lpg1=lp1/3*price('pLpg'),lpg2=lp2/3*price('pLpg');
+ const eko1=lp1/3*price('pEko'),eko2=lp2/3*price('pEko');
+ const perKg=(price('pRit'))/(num('pM3',.1,100)*num('pRho',10,1500));
+ const ret=$('onRet').checked?kgDay*days*perKg:0;
+ const sol1=Math.max(0,(kgDay*ts-g2*f*kgDay*1.2))*days,sol2=Math.max(0,(kgDay*ts-g1*f*kgDay*1.2))*days;
+ const dig1=$('onDig').checked?sol1*price('pPupuk'):0,dig2=$('onDig').checked?sol2*price('pPupuk'):0;
+ return{lp1,lp2,lpg1,lpg2,eko1,eko2,ret,perKg,sol1,sol2,dig1,dig2,tot1:lpg1+ret+dig1,tot2:lpg2+ret+dig2};
+}
+function opsMonthly(){const t=rabTotals();return t.ops>0?t.ops:price('pOps')}
+function hemat(){
+ if(!R.kg&&R.kg!==0)return;
+ const m=money(R.kg,R.hari),ops=opsMonthly(),n1=m.tot1-ops,n2=m.tot2-ops;
+ $('rNet').textContent=rr(n1,n2);$('rNetLbl').textContent=ops>0?'Hemat bersih kantin per bulan':'Hemat kantin per bulan (biaya operasional belum diisi)';
+ $('rNetSub').textContent=`kotor ${rr(m.tot1,m.tot2)} − operasional ${rp(ops)} · ${fmt(R.kg,2)} kg/hari, ${R.hari} hari`;
+ $('rDay').textContent=rr(n1/R.hari,n2/R.hari);$('rYear').textContent=rr(n1*12,n2*12);
+ $('rList').innerHTML=rowsHTML([
+  ['flame','LPG tergantikan',`${rng(m.lp1,m.lp2,1,'kg')} · ${rng(m.lp1/3,m.lp2/3,1,'tabung')} × Rp${fmt(price('pLpg'),0)}`,rr(m.lpg1,m.lpg2)],
+  ['box','Retribusi/angkut sampah',$('onRet').checked?`${fmt(R.kg*R.hari,0)} kg × ±Rp${fmt(m.perKg,0)}/kg (proksi)`:'tidak dihitung',rp(m.ret)],
+  ['sprout','Nilai digestat',$('onDig').checked?`${rng(m.sol1,m.sol2,0,'kg')} padatan × Rp${fmt(price('pPupuk'),0)}/kg`:'tidak dihitung (belum uji mutu)',rr(m.dig1,m.dig2)],
+  ['coin','Biaya operasional','dari RAB atau isian manual','−'+rp(ops)],
+  ['leaf','Nilai bagi negara','LPG × harga keekonomian Rp'+fmt(price('pEko'),0),rr(m.eko1,m.eko2)]]);
+ const inv=rabTotals().inv;
+ $('rPayback').textContent=inv>0?(n2>0?`Balik modal: ${fmt(inv/n2,1)}–${n1>0?fmt(inv/n1,1)+' bulan':'tidak tercapai (skenario rendah)'} dari investasi ${rp(inv)}.`:'Hemat bersih ≤ 0: unit tidak balik modal bagi kantin dengan asumsi ini.'):'Isi harga di menu RAB untuk menghitung balik modal.';
+ const L=mem,tk=L.reduce((a,r)=>a+(+r.kg||0),0);
+ if(L.length){const x=money(tk,1);$('rLog').textContent=`${L.length} catatan${L.some(r=>r.sim)?' (termasuk data simulasi)':''}, ${fmt(tk,1)} kg umpan tercatat → LPG ${rng(x.lp1,x.lp2,1,'kg')}, hemat kotor ${rr(x.tot1,x.tot2)}.`}
+ else $('rLog').textContent='Belum ada catatan. Isi log harian agar penghematan nyata terhitung.';
+ $('hRp').textContent=(ops>0?'Hemat bersih ':'Hemat ±')+rr(n1,n2)+'/bulan';
+}
+HID.forEach(k=>$(k).addEventListener('input',()=>{saveSet();hemat()}));
+['onRet','onDig'].forEach(k=>$(k).addEventListener('change',()=>{saveSet();hemat()}));
+
+/* ===== RAB ===== */
+const RABI=[['Tangki IBC 1.000 L bekas (bekas bahan pangan)',1],['Kantong gas biogas 1 m³',1],['Papan pemberat ±0,6 m² + karung pasir',1],['Pipa PVC 4" + corong inlet; pipa luapan 2"',1],['Pipa/selang gas ½", sambungan T, klem, seal tape',1],['Stop keran ½" (V1–V4)',4],['Perangkap kondensat, katup pelepas, perangkap api',1],['Kolom steel wool (pipa PVC 2" + steel wool)',1],['Manometer pipa U',1],['Kompor biogas satu tungku',1],['Wadah digestat drum 200 L bertutup',2],['Timbangan digital, pH meter, termometer',1],['Perlengkapan titrasi IA/PA',1],['Atap pelindung ringan',1],['Starter kotoran sapi segar (karung)',3]];
+const RABO=[['Steel wool, reagen titrasi, seal tape',1],['Uji mutu digestat (per sampel)',1],['Perawatan dan perbaikan kecil',1]];
+const RK='biogalon_rab';
+let rab={};try{rab=JSON.parse(localStorage.getItem(RK)||'{}')}catch(_){rab={}}
+const rabRow=(pre,arr)=>arr.map((r,i)=>{const k=pre+i,v=rab[k]||{q:r[1],p:''};return `<tr><td>${i+1}</td><td>${r[0]}</td><td><input type="text" inputmode="decimal" data-k="${k}" data-f="q" value="${esc(v.q)}" aria-label="Jumlah ${esc(r[0])}"></td><td><input type="text" inputmode="decimal" data-k="${k}" data-f="p" value="${esc(v.p)}" placeholder="isi" aria-label="Harga ${esc(r[0])}"></td></tr>`}).join('');
+function rabTotals(){let inv=0,ops=0;RABI.forEach((r,i)=>{const v=rab['i'+i];if(v&&v.p)inv+=rupiah(v.q)*rupiah(v.p)});RABO.forEach((r,i)=>{const v=rab['o'+i];if(v&&v.p)ops+=rupiah(v.q)*rupiah(v.p)});return{inv,ops}}
+function rabSum(){
+ const t=rabTotals();$('rabInv').textContent=rp(t.inv);$('rabOps').textContent=rp(t.ops);
+ const filled=Object.values(rab).filter(v=>v&&v.p).length,need=RABI.length+RABO.length;
+ const m=money(R.kg,R.hari),n1=m.tot1-t.ops,n2=m.tot2-t.ops;
+ $('rabPay').textContent=t.inv<=0?`Harga terisi ${filled}/${need}. Isi harga untuk menghitung balik modal.`:(n2<=0?'Hemat bersih ≤ 0: tidak balik modal bagi kantin.':`Harga terisi ${filled}/${need}. Hemat bersih ${rr(n1,n2)}/bulan → balik modal ${fmt(t.inv/n2,1)}–${n1>0?fmt(t.inv/n1,1)+' bulan':'tidak tercapai (skenario rendah)'}.`);
+}
+function rabRender(){$('rabI').innerHTML=rabRow('i',RABI);$('rabO').innerHTML=rabRow('o',RABO);rabSum()}
+['rabI','rabO'].forEach(id=>$(id).addEventListener('input',e=>{const t=e.target;if(!t.dataset.k)return;const k=t.dataset.k;rab[k]=rab[k]||{q:t.closest('tr').querySelector('[data-f=q]').value,p:''};rab[k][t.dataset.f]=t.value;try{localStorage.setItem(RK,JSON.stringify(rab))}catch(_){}rabSum();hemat()}));
+let wipe=0;
+$('rabClear').onclick=e=>{e.preventDefault();const a=$('rabClear');
+ if(!wipe){a.textContent='Ketuk lagi untuk mengosongkan';wipe=setTimeout(()=>{wipe=0;a.textContent='Kosongkan'},4000);return}
+ clearTimeout(wipe);wipe=0;a.textContent='Kosongkan';rab={};try{localStorage.removeItem(RK)}catch(_){}rabRender();hemat()};
+
+/* ===== Tren ===== */
+function chart(id,vals,lines,lo,hi,dec){
+ const W=340,H=150,l=34,r=8,t=10,b=24,el=$(id);
+ const pts=vals.filter(v=>v.y!=null&&!isNaN(v.y));
+ const X=i=>l+(pts.length<2?0:(W-l-r)*i/(pts.length-1)),Y=v=>t+(H-t-b)*(1-(v-lo)/(hi-lo));
+ let g=`<rect x="${l}" y="${t}" width="${W-l-r}" height="${H-t-b}" fill="none" stroke="var(--line)"/>`;
+ [lo,(lo+hi)/2,hi].forEach(v=>g+=`<text x="${l-4}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="var(--mut)">${fmt(v,dec)}</text>`);
+ lines.forEach(([v,c])=>g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-dasharray="5 4" stroke-width="1.5"/>`);
+ if(!pts.length){el.innerHTML=g+`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="12" fill="var(--mut)">Belum ada data</text>`;return}
+ g+=`<polyline fill="none" stroke="var(--g)" stroke-width="2.5" points="${pts.map((p,i)=>X(i)+','+Y(Math.min(hi,Math.max(lo,p.y)))).join(' ')}"/>`;
+ pts.forEach((p,i)=>{const c=p.bad?'var(--bad)':p.warn?'var(--warn)':'var(--g)';g+=`<circle cx="${X(i)}" cy="${Y(Math.min(hi,Math.max(lo,p.y)))}" r="4" fill="${c}"/>`});
+ g+=`<text x="${l}" y="${H-6}" font-size="10" fill="var(--mut)">${esc(pts[0].d.slice(5))}</text><text x="${W-r}" y="${H-6}" font-size="10" text-anchor="end" fill="var(--mut)">${esc(pts[pts.length-1].d.slice(5))}</text>`;
+ el.innerHTML=g;
+}
+function tren(){
+ const T=mem.slice().sort((a,b)=>String(a.tgl).localeCompare(String(b.tgl))),L=T.slice(-14);
+ chart('cph',L.map(r=>({y:+r.ph,d:r.tgl,bad:+r.ph<6.5,warn:+r.ph<6.8})),[[6.8,'var(--warn)'],[6.5,'var(--bad)']],6,8,1);
+ chart('cia',T.filter(r=>+r.iapa>0).slice(-10).map(r=>({y:+r.iapa,d:r.tgl,warn:+r.iapa>0.3})),[[0.3,'var(--warn)']],0,0.6,1);
+}
+
+/* ===== Checklist SOP ===== */
+const CK='biogalon_sop';
+let ck={};try{ck=JSON.parse(localStorage.getItem(CK)||'{}')}catch(_){ck={}}
+function ckRender(){
+ const d=ymd(new Date()),a=ck[d]||[false,false,false,false,false];
+ $('cklist').innerHTML=SOP.map((s,i)=>`<label class="chk"><input type="checkbox" data-c="${i}" ${a[i]?'checked':''}><span><b>${s[0]}</b><br><span class="mut">${s[1]}</span></span></label>`).join('');
+ const n=a.filter(Boolean).length;$('ckBadge').textContent=n+'/5';$('ckBadge').className='badge '+(n===5?'ok':n?'mid':'no');$('ckBar').style.width=(n*20)+'%';
+}
+$('cklist').addEventListener('change',e=>{const i=e.target.dataset.c;if(i==null)return;const d=ymd(new Date());ck[d]=ck[d]||[false,false,false,false,false];ck[d][+i]=e.target.checked;try{localStorage.setItem(CK,JSON.stringify(ck))}catch(_){}ckRender()});
+
+/* ===== Panduan masalah ===== */
+const Q=[
+ ['pH turun di bawah 6,5','Hentikan pengisian sementara.','Aduk lewat keran bawah → corong inlet.','Tambah starter kotoran sapi sebagai penyangga.','Cek pH setiap hari; isi lagi mulai ¼ porsi setelah pH ≥ 6,8.'],
+ ['IA/PA di atas 0,3','Kurangi umpan menjadi separuh.','Ulangi titrasi 2–3 hari kemudian.','Kembalikan porsi bertahap setelah IA/PA ≤ 0,3 (Ripley et al., 1986).'],
+ ['Bau telur busuk di dapur','Tutup V4 dan V3, buka jendela, jauhkan api.','Uji bocor sambungan dengan air sabun.','Ganti atau basahi steel wool bila bau muncul di nyala kompor.'],
+ ['Gas tidak keluar atau nyala lemah','Pastikan V1–V4 terbuka.','Buang air dari perangkap kondensat.','Cek tekanan manometer; tambah beban papan bila di bawah target.','Cek kantong gas tidak terlipat atau bocor.'],
+ ['Katup pelepas sering membuang gas','Kantong penuh: jadwalkan sesi masak tambahan.','Cek ketinggian air katup pelepas (15 cm).','Kurangi beban papan bila melebihi target tekanan.'],
+ ['Busa atau cairan keluar dari inlet','Kurangi umpan dan hentikan pengadukan sehari.','Pastikan bibir pipa inlet ≥30 cm di atas muka cairan.','Cek pipa luapan outlet tidak tersumbat.'],
+ ['Api menyambar balik','Tutup V4 segera.','Cek air di perangkap api sebelum menyalakan lagi.','Laporkan ke dosen pembina.']];
+/* ===== Tanya asisten (AI) ===== */
+const QKEY=[['ph','asam','6,5','6.5','6,4','6,3','turun'],['ia/pa','iapa','alkalin','titrasi','vfa','0,3'],['bau','telur','h2s','busuk','bocor','sabun'],['tidak keluar','lemah','nyala','kecil','tidak menyala','sedikit','tekanan rendah','gas habis'],['katup','pelepas','penuh','tekanan tinggi','menggembung','kembung'],['busa','meluap','inlet','tumpah','berbusa'],['menyambar','flashback','balik','ledak','api besar']];
+function buildKB(){
+ return ['Kamu adalah asisten operator BIO-GALON Modular, biodigester sisa makanan untuk kantin kampus di Tangerang Selatan.',
+ 'Unit Jenjang 2: tangki IBC 1.000 L (volume kerja efektif ±600 L, batas ±10 kg sisa makanan per hari, air 1:1, HRT 30 hari); kantong gas 1 m³ ditekan papan 0,6 m² dengan karung pasir ±61 kg; katup pelepas water-seal 15 cm; perangkap kondensat; kolom steel wool penyerap H2S; manometer pipa U; perangkap api; kompor biogas; stop keran V1–V4 (V4 dekat kompor). Jenjang 1: ember 25 L dengan galon 19 L terbalik, untuk edukasi.',
+ 'Ambang: pH < 6,8 = waspada (kurangi umpan, cek setiap hari); pH < 6,5 = hentikan pengisian; IA/PA > 0,3 = gangguan, kurangi umpan separuh, uji ulang 2–3 hari (Ripley et al., 1986). Isi ulang mulai ¼ porsi setelah pH ≥ 6,8.',
+ 'SOP harian:\n'+SOP.map((x,i)=>`${i+1}. ${x[0]}: ${x[1]}`).join('\n'),
+ 'Panduan kasus:\n'+Q.map(q=>`- ${q[0]}: ${q.slice(1).join(' ')}`).join('\n'),
+ 'Parameter dan sumber:\n'+PT.map(r=>`- ${r[0]}: ${r[1]} (${r[2]})`).join('\n'),
+ 'Aturan menjawab: gunakan Bahasa Indonesia sederhana untuk petugas kantin; maksimal 150 kata; beri langkah bernomor; utamakan keselamatan. Bila ada bau gas di dapur, kebocoran, atau api menyambar: minta tutup V4, jauhkan api, buka ventilasi, dan hubungi dosen pembina. Pakai hanya angka dan ambang di atas; jangan mengarang angka, harga, atau hasil uji. Bila pertanyaan di luar operasi BIO-GALON atau datanya tidak cukup, katakan terus terang dan sarankan bertanya ke dosen pembina. Jangan memakai format Markdown selain daftar bernomor.'].join('\n\n');
+}
+function logCtx(){
+ if(!$('aiCtx').checked||!mem.length)return '';
+ return mem.slice(-3).map(r=>`${r.tgl}: umpan ${r.kg} kg, pH ${r.ph||'-'}, suhu ${r.suhu||'-'} °C, tekanan ${r.tinggi||'-'} cm air, IA/PA ${r.iapa||'-'}${r.sim?' (simulasi)':''}`).join('\n');
+}
+function offlineAnswer(q){
+ const t=q.toLowerCase();let best=-1,sc=0;
+ QKEY.forEach((ks,i)=>{const n=ks.filter(k=>t.includes(k)).length;if(n>sc){sc=n;best=i}});
+ if(best<0)return 'Asisten AI belum tersambung, dan pertanyaan ini tidak cocok dengan panduan yang ada. Pilih kasus di "Panduan cepat" di bawah, atau tanyakan ke dosen pembina.';
+ const c=Q[best];return `${c[0]}:\n`+c.slice(1).map((x,i)=>`${i+1}. ${x}`).join('\n');
+}
+const AI={mode:'off',sample:null,hist:[],busy:false};
+function aiBadge(){const m={claude:['AI Claude','ok','Terhubung ke Claude melalui akun Claude Anda. Pertanyaan pertama akan meminta izin.'],server:['AI server','ok','Terhubung ke server aplikasi. Jawaban dibatasi pada SOP dan parameter BIO-GALON.'],off:['Offline','mid','Asisten AI tidak tersedia di tampilan ini, jadi jawaban diambil dari panduan offline.']}[AI.mode];
+ $('aiMode').textContent=m[0];$('aiMode').className='badge '+m[1];$('aiNote').textContent=m[2];}
+function bubble(role,text,off){const d=document.createElement('div');d.className='bub '+(role==='user'?'u':'a')+(off?' off':'');const w=document.createElement('span');w.className='who';w.textContent=role==='user'?'Anda':off?'Panduan offline':'Asisten';const b=document.createElement('span');b.textContent=text;d.append(w,b);$('chat').append(d);$('chat').scrollTop=$('chat').scrollHeight;return b}
+async function ask(q){
+ q=q.trim().slice(0,500);if(!q||AI.busy)return;
+ AI.busy=true;$('aiSend').disabled=true;$('aiQ').value='';
+ bubble('user',q);
+ const ctx=logCtx(),content=(ctx?`Data log operator terbaru:\n${ctx}\n\n`:'')+'Pertanyaan: '+q;
+ const msgs=[...AI.hist,{role:'user',content}];
+ let out='',ok=false;
+ if(AI.mode==='claude'){
+  const b=bubble('assistant','Sedang berpikir…');
+  try{
+   const first=[{role:'user',content:buildKB()+'\n\n---\n\n'+msgs[0].content},...msgs.slice(1)];
+   const r=await AI.sample(first,{modelTier:'quick',cache:false,onText:({text})=>{b.textContent=text}});
+   out=(r&&r.text||'').trim();b.textContent=out||'Maaf, tidak ada jawaban.';ok=!!out;
+  }catch(e){
+   b.parentElement.remove();
+   if(e&&e.code==='not_granted'){AI.mode=AI.serverOk?'server':'off';aiBadge()}
+   else if(e&&e.code==='rate_limited'){bubble('assistant','Batas pemakaian AI sedang tercapai. Coba lagi beberapa menit lagi.\n\n'+offlineAnswer(q),true)}
+  }
+ }
+ if(!ok&&AI.mode==='server'){
+  const b=bubble('assistant','Sedang berpikir…');
+  try{
+   const r=await fetch('/api/tanya',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:msgs})});
+   const j=await r.json().catch(()=>({}));
+   if(r.ok&&j.text){out=j.text;b.textContent=out;ok=true}
+   else{b.parentElement.remove();if(r.status===429)bubble('assistant','Server AI sedang sibuk. Coba lagi sebentar lagi.',true)}
+  }catch(_){b.parentElement.remove()}
+ }
+ if(ok){AI.hist=[...msgs,{role:'assistant',content:out}].slice(-6)}
+ else if(!$('chat').lastChild||!$('chat').lastChild.classList.contains('off'))bubble('assistant',offlineAnswer(q),true);
+ AI.busy=false;$('aiSend').disabled=false;$('aiQ').focus();
+}
+['pH turun ke 6,4, apa yang harus dilakukan?','Api kompor kecil dan cepat padam','Ada bau telur busuk di dapur','Bolehkah memasukkan kuah bersantan?'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>ask(t);$('aiChips').append(b)});
+$('aiSend').onclick=()=>ask($('aiQ').value);
+$('aiQ').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask($('aiQ').value)}});
+aiBadge();
+(async()=>{ /* server Vercel: /api/tanya */
+ if(!/^https?:$/.test(location.protocol))return;
+ try{const r=await fetch('/api/tanya',{method:'GET'});const j=await r.json();if(r.ok&&j&&j.ok){AI.serverOk=true;if(AI.mode==='off'){AI.mode='server';aiBadge()}}}catch(_){}
+})();
+(async()=>{ /* AI bawaan Claude (artifact) */
+ try{if(window.claude&&typeof window.claude.use==='function'){const sm=await window.claude.use('sample');if(sm){AI.sample=sm;AI.mode='claude';aiBadge()}}}catch(_){}
+})();
+$('qlist').innerHTML=Q.map(q=>`<details class="q"><summary>${q[0]}</summary><ol>${q.slice(1).map(x=>`<li>${x}</li>`).join('')}</ol></details>`).join('');
+
+/* ===== Laporan bulanan ===== */
+function laporan(){
+ const now=new Date(),ym=ymd(now).slice(0,7),L=mem.filter(r=>String(r.tgl).slice(0,7)===ym);
+ const B=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][now.getMonth()]+' '+now.getFullYear();
+ const tk=L.reduce((a,r)=>a+(+r.kg||0),0),phs=L.map(r=>+r.ph).filter(Boolean),ia=L.map(r=>+r.iapa).filter(Boolean);
+ const days=Object.keys(ck).filter(d=>d.slice(0,7)===ym),full=days.filter(d=>ck[d].every(Boolean)).length;
+ const x=money(tk,1),est=money(R.kg,R.hari),ops=opsMonthly();
+ const lines=[
+  `LAPORAN BULANAN BIO-GALON – ${B}`,
+  `Catatan log: ${L.length} catatan pada ${new Set(L.map(r=>r.tgl)).size} hari`,
+  ...(L.some(r=>r.sim)?[`PERHATIAN: ${L.filter(r=>r.sim).length} catatan adalah data simulasi, bukan hasil uji`]:[]),
+  `Umpan tercatat: ${fmt(tk,1)} kg sisa makanan`,
+  `pH: ${phs.length?`rata-rata ${fmt(phs.reduce((a,b)=>a+b,0)/phs.length,2)}, terendah ${fmt(Math.min(...phs),1)}`:'belum ada data'}`,
+  `Hari pH < 6,5: ${new Set(L.filter(r=>+r.ph&&+r.ph<6.5).map(r=>r.tgl)).size}`,
+  `IA/PA: ${ia.length?`${ia.length} pengukuran, tertinggi ${fmt(Math.max(...ia),2)} (${ia.filter(v=>v>0.3).length} di atas 0,3)`:'belum ada data'}`,
+  `Checklist SOP lengkap 5/5: ${full} dari ${days.length} hari tercatat`,
+  `LPG tergantikan (dari log): ${rng(x.lp1,x.lp2,1,'kg')} = ${rng(x.lp1/3,x.lp2/3,1,'tabung 3 kg')}`,
+  `Hemat kotor (dari log): ${rr(x.tot1,x.tot2)}`,
+  `CO2 dari LPG terhindar: ${rng(x.lp1*KAL_LPG*EF_LPG,x.lp2*KAL_LPG*EF_LPG,0,'kg')}`,
+  `Digestat keluar: ±${fmt(tk*(1+(+$('air').value)),0)} L`,
+  `Estimasi skenario ${fmt(R.kg,2)} kg/hari: hemat bersih ${rr(est.tot1-ops,est.tot2-ops)}/bulan`,
+  `Catatan: angka adalah estimasi berbasis literatur; harga LPG Rp${fmt(price('pLpg'),0)}/tabung (Bisnis.com, 2025a).`];
+ $('rep').textContent=lines.join('\n');
+ /* infografis */
+ $('rBulan').textContent=B;
+ const nDays=new Set(L.map(r=>r.tgl)).size,ph65=new Set(L.filter(r=>+r.ph&&+r.ph<6.5).map(r=>r.tgl)).size,ph68=L.filter(r=>+r.ph&&+r.ph<6.8).length,ia3=ia.filter(v=>v>0.3).length;
+ const st=!L.length?['Belum ada data','mid']:ph65?['Perlu tindakan','no']:(ph68||ia3)?['Waspada','mid']:['Sehat','ok'];
+ $('rStatus').textContent=st[0];$('rStatus').className='badge '+st[1];
+ const sim=L.filter(r=>r.sim).length;$('rSim').hidden=!sim;$('rSim').textContent=sim?`Perhatian: ${sim} dari ${L.length} catatan adalah data simulasi, bukan hasil uji.`:'';
+ const ckPct=days.length?Math.round(full/days.length*100):0;
+ const K=[['box',fmt(tk,1)+' kg','sisa makanan diolah'],['clip',nDays+' hari','tercatat di log'],['flame',rng(x.lp1/3,x.lp2/3,1,''),'tabung LPG 3 kg tergantikan'],['coin',rr(x.tot1,x.tot2),'hemat kotor dari log'],['leaf',rng(x.lp1*KAL_LPG*EF_LPG,x.lp2*KAL_LPG*EF_LPG,0,'kg'),'CO₂ dari LPG terhindar'],['check',days.length?ckPct+'%':'–',`hari checklist SOP lengkap (${full}/${days.length})`]];
+ $('rKpi').innerHTML=K.map(k=>`<div class="kpi"><span class="ic">${svg(k[0])}</span><b>${esc(k[1])}</b><span>${esc(k[2])}</span></div>`).join('');
+ const byDay={};L.forEach(r=>{byDay[r.tgl]=(byDay[r.tgl]||0)+(+r.kg||0)});
+ barChart('rBar',Object.keys(byDay).sort().map(d=>({d,y:byDay[d]})));
+ const phDay={};L.forEach(r=>{if(+r.ph)phDay[r.tgl]=+r.ph});
+ chart('rPh',Object.keys(phDay).sort().map(d=>({y:phDay[d],d,bad:phDay[d]<6.5,warn:phDay[d]<6.8})),[[6.8,'var(--warn)'],[6.5,'var(--bad)']],6,8,1);
+ const dot=c=>`<span class="dot" style="background:var(--${c})"></span>`;
+ const avg=phs.length?phs.reduce((a,b)=>a+b,0)/phs.length:null;
+ $('rHealth').innerHTML=[
+  [avg==null?'line':avg<6.8?'warn':'g','pH rata-rata',avg==null?'belum ada data':fmt(avg,2)+' (terendah '+fmt(Math.min(...phs),1)+')'],
+  [ph65?'bad':'g','Hari pH di bawah 6,5',ph65+' hari'],
+  [!ia.length?'line':ia3?'warn':'g','IA/PA mingguan',ia.length?`${ia.length} uji, tertinggi ${fmt(Math.max(...ia),2)}, ${ia3} di atas 0,3`:'belum diuji'],
+  [ckPct>=80?'g':days.length?'warn':'line','Kepatuhan checklist SOP',days.length?ckPct+'% hari lengkap':'belum ada data'],
+  ['g','Digestat keluar','±'+fmt(tk*(1+(+$('air').value)),0)+' L']
+ ].map(h=>`<li><span>${dot(h[0])}${h[1]}</span><b>${esc(h[2])}</b></li>`).join('');
+ const T=[];
+ if(!L.length)T.push('Mulai isi log harian (berat umpan, pH, suhu, tekanan) agar laporan terisi.');
+ if(ph65)T.push('pH sempat di bawah 6,5: tahan pengisian sampai pH ≥ 6,8, lalu mulai lagi dari ¼ porsi.');
+ else if(ph68)T.push('pH sempat di zona waspada (< 6,8): kurangi umpan dan cek pH setiap hari.');
+ if(ia3)T.push('IA/PA di atas 0,3: kurangi umpan separuh dan ulangi titrasi 2–3 hari kemudian (Ripley et al., 1986).');
+ if(!ia.length&&L.length)T.push('Lakukan titrasi IA/PA minimal sekali seminggu.');
+ if(days.length&&ckPct<80)T.push('Naikkan kepatuhan checklist SOP harian ke ≥ 80%.');
+ if(sim)T.push('Ganti data simulasi dengan data pengukuran nyata sebelum laporan dipakai.');
+ if(!T.length)T.push('Pertahankan pola pengisian dan pemantauan saat ini.');
+ T.push('Uji mutu digestat sebelum dipakai di kebun kampus.');
+ $('rTodo').innerHTML=T.map(t=>`<li>${esc(t)}</li>`).join('');
+ $('rFoot').textContent=`Angka adalah estimasi berbasis literatur dan data log di perangkat ini. Harga LPG Rp${fmt(price('pLpg'),0)}/tabung (Bisnis.com, 2025a). Estimasi skenario ${fmt(R.kg,2)} kg/hari: hemat bersih ${rr(est.tot1-ops,est.tot2-ops)}/bulan. Dibuat ${new Date().toLocaleDateString('id-ID')}.`;
+}
+function barChart(id,vals){
+ const W=340,H=150,l=34,r=8,t=10,b=24,el=$(id),mx=Math.max(1,...vals.map(v=>v.y));
+ const hi=Math.ceil(mx/5)*5||5,Y=v=>t+(H-t-b)*(1-v/hi);
+ let g=`<rect x="${l}" y="${t}" width="${W-l-r}" height="${H-t-b}" fill="none" stroke="var(--line)"/>`;
+ [0,hi/2,hi].forEach(v=>g+=`<text x="${l-4}" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="var(--mut)">${fmt(v,0)}</text>`);
+ if(!vals.length){el.innerHTML=g+`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="12" fill="var(--mut)">Belum ada data</text>`;return}
+ const bw=(W-l-r)/vals.length;
+ vals.forEach((v,i)=>{const h=Y(0)-Y(v.y);g+=`<rect x="${l+i*bw+bw*.15}" y="${Y(v.y)}" width="${bw*.7}" height="${h}" rx="2" fill="var(--g)"><title>${esc(v.d)}: ${fmt(v.y,1)} kg</title></rect>`});
+ g+=`<text x="${l}" y="${H-6}" font-size="10" fill="var(--mut)">${esc(vals[0].d.slice(5))}</text><text x="${W-r}" y="${H-6}" font-size="10" text-anchor="end" fill="var(--mut)">${esc(vals[vals.length-1].d.slice(5))}</text>`;
+ el.innerHTML=g;
+}
+try{$('kantinNama').value=localStorage.getItem('biogalon_kantin')||''}catch(_){}
+$('kantinNama').addEventListener('input',e=>{try{localStorage.setItem('biogalon_kantin',e.target.value)}catch(_){}});
+$('printRep').onclick=()=>{laporan();try{window.print()}catch(_){$('copyMsg').textContent='Cetak tidak tersedia di tampilan ini. Buka aplikasi di browser biasa (Vercel atau file HTML) lalu cetak.'}};
+$('copyRep').onclick=async()=>{const nm=$('kantinNama').value.trim(),t=(nm?'Kantin: '+nm+'\n':'')+$('rep').textContent;try{await navigator.clipboard.writeText(t);$('copyMsg').textContent='Tersalin.'}catch(_){const r=document.createRange();r.selectNodeContents($('rep'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copyMsg').textContent='Teks sudah dipilih; tekan salin di perangkat Anda.'}};
+
 $('ltgl').value=ymd(new Date());
-hitung();tekanan();render();
+hitung();tekanan();render();ckRender();rabRender();
 let seen=false;try{seen=!!sessionStorage.getItem('bg_seen')}catch(_){}
 show(location.hash.slice(1)||(seen?'beranda':'welcome'));
 }
